@@ -1078,6 +1078,83 @@
             transform: translateY(-2px);
             box-shadow: none;
         }
+        .quote-paths {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .quote-path {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .quote-path.active {
+            border-color: var(--orange);
+            background: rgba(242, 183, 5, 0.16);
+            color: white;
+        }
+        .quote-panel[hidden] { display: none; }
+        .quote-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .quote-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .quote-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--orange);
+            flex: 0 0 auto;
+        }
+        .quote-item input[type="number"] {
+            width: 58px;
+            margin-left: auto;
+            padding: 6px 8px;
+            border-radius: 7px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            font-family: inherit;
+        }
+        .quote-summary {
+            border: 1px solid rgba(242, 183, 5, 0.35);
+            background: rgba(242, 183, 5, 0.09);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 18px;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 0.92rem;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+        .quote-note {
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 0.86rem;
+            line-height: 1.5;
+            margin: -6px 0 18px;
+        }
+        @media (max-width: 640px) {
+            .quote-grid { grid-template-columns: 1fr; }
+            .quote-paths { grid-template-columns: 1fr; }
+        }
 
         /* === SERVICE AREA === */
         .service-area {
@@ -1487,8 +1564,8 @@
         <section id="contact" class="section contact" aria-labelledby="contact-heading">
             <div class="section-header">
                 <div class="section-label">Get In Touch</div>
-                <h2 class="section-title" id="contact-heading">Request a Free Estimate</h2>
-                <p class="section-subtitle">Call, text, or fill out the form. We respond within the hour.</p>
+                <h2 class="section-title" id="contact-heading">Build a Quote Request</h2>
+                <p class="section-subtitle">Describe the job or tap a checklist. Kyle reviews the details and prices the actual scope.</p>
             </div>
             <div class="contact-inner">
                 <div>
@@ -1529,7 +1606,83 @@
                     </div>
                 </div>
                 <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" id="contactForm">
-                    <input type="hidden" name="_subject" value="New Estimate Request from Kilroy Electrical website">
+                    <input type="hidden" name="_subject" value="AI Quote Request from Kilroy Electrical website">
+                    <input type="hidden" name="quote_path" id="quotePath" value="Describe it">
+                    <input type="hidden" name="selected_items" id="selectedItems" value="">
+                    <input type="hidden" name="ai_quote_brief" id="aiQuoteBrief" value="">
+                    <div class="quote-paths" role="tablist" aria-label="Quote request type">
+                        <button type="button" class="quote-path active" data-quote-path="Describe it">Describe it</button>
+                        <button type="button" class="quote-path" data-quote-path="Tap checklist">Tap checklist</button>
+                    </div>
+                    <div class="quote-panel" data-quote-panel="Describe it">
+                        <div class="form-group">
+                            <label for="message">Describe the job</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Example: I need a 240V outlet in my garage for an EV charger. The panel is in the basement about 40 feet away. Finished walls, no open ceiling."></textarea>
+                        </div>
+                    </div>
+                    <div class="quote-panel" data-quote-panel="Tap checklist" hidden>
+                        <div class="quote-grid" id="quoteChecklist">
+                            <label class="quote-item"><input type="checkbox" value="New outlets"> New outlets <input type="number" min="1" value="1" aria-label="New outlets quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="GFCI outlets"> GFCI outlets <input type="number" min="1" value="1" aria-label="GFCI outlets quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Switches or dimmers"> Switches or dimmers <input type="number" min="1" value="1" aria-label="Switches or dimmers quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Recessed lights"> Recessed lights <input type="number" min="1" value="4" aria-label="Recessed lights quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Light fixtures"> Light fixtures <input type="number" min="1" value="1" aria-label="Light fixtures quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Ceiling fans"> Ceiling fans <input type="number" min="1" value="1" aria-label="Ceiling fans quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="EV charger circuit"> EV charger circuit <input type="number" min="1" value="1" aria-label="EV charger circuit quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Panel upgrade or replacement"> Panel upgrade <input type="number" min="1" value="1" aria-label="Panel upgrade quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Subpanel"> Subpanel <input type="number" min="1" value="1" aria-label="Subpanel quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Generator inlet or interlock"> Generator hookup <input type="number" min="1" value="1" aria-label="Generator hookup quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Troubleshooting or repair"> Troubleshooting <input type="number" min="1" value="1" aria-label="Troubleshooting quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Smoke or CO detectors"> Smoke or CO detectors <input type="number" min="1" value="1" aria-label="Smoke or CO detectors quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Outdoor outlets or lighting"> Outdoor work <input type="number" min="1" value="1" aria-label="Outdoor work quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Kitchen or bath remodel wiring"> Kitchen or bath wiring <input type="number" min="1" value="1" aria-label="Kitchen or bath wiring quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Basement or addition wiring"> Basement or addition <input type="number" min="1" value="1" aria-label="Basement or addition quantity"></label>
+                            <label class="quote-item"><input type="checkbox" value="Service, meter, or underground work"> Service or underground <input type="number" min="1" value="1" aria-label="Service or underground quantity"></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="checklistNotes">Anything else about the checklist items?</label>
+                            <textarea id="checklistNotes" name="checklist_notes" rows="3" placeholder="Locations, brands, fixture types, panel distance, or anything unusual."></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="town">Town</label>
+                            <input type="text" id="town" name="town" placeholder="Town where work is located" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="propertyType">Property type</label>
+                            <select id="propertyType" name="property_type">
+                                <option value="">Select one...</option>
+                                <option>Single-family home</option>
+                                <option>Condo or townhouse</option>
+                                <option>Multi-family</option>
+                                <option>Commercial</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="access">Wall and ceiling access</label>
+                            <select id="access" name="access">
+                                <option value="">Select one...</option>
+                                <option>Open studs or unfinished</option>
+                                <option>Finished walls, attic or basement access</option>
+                                <option>Finished walls, limited access</option>
+                                <option>Not sure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="timeline">Timeline</label>
+                            <select id="timeline" name="timeline">
+                                <option value="">Select one...</option>
+                                <option>Emergency or no power</option>
+                                <option>This week</option>
+                                <option>Next few weeks</option>
+                                <option>Planning ahead</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -1544,24 +1697,9 @@
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" placeholder="Your email address">
                     </div>
-                    <div class="form-group">
-                        <label for="service">Service Needed</label>
-                        <select id="service" name="service" required>
-                            <option value="">Select a service...</option>
-                            <option value="Emergency Repair">Emergency Repair</option>
-                            <option value="Panel Upgrade">Panel Upgrade</option>
-                            <option value="EV Charger Installation">EV Charger Installation</option>
-                            <option value="Solar / Generator">Solar / Generator</option>
-                            <option value="Home Rewiring">Home Rewiring</option>
-                            <option value="Renovation / New Work">Renovation / New Work</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Tell us about your project</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Brief description of what you need..."></textarea>
-                    </div>
-                    <button type="submit" class="form-submit">Request Free Estimate</button>
+                    <div class="quote-summary" id="quoteSummary">Your quote request summary will build here as you type or tap items.</div>
+                    <p class="quote-note">This does not give an instant price. It sends the details to Kyle for review and pricing, so the quote is based on the actual job instead of a generic range.</p>
+                    <button type="submit" class="form-submit">Send Quote Request</button>
                 </form>
             </div>
         </section>
@@ -1660,6 +1798,64 @@
                 }
             });
         });
+
+        // Quote builder
+        const quoteForm = document.getElementById('contactForm');
+        if (quoteForm) {
+            const pathInput = document.getElementById('quotePath');
+            const selectedInput = document.getElementById('selectedItems');
+            const briefInput = document.getElementById('aiQuoteBrief');
+            const summary = document.getElementById('quoteSummary');
+            const pathButtons = quoteForm.querySelectorAll('[data-quote-path]');
+            const panels = quoteForm.querySelectorAll('[data-quote-panel]');
+
+            function fieldValue(id) {
+                const el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            }
+
+            function selectedChecklistItems() {
+                return Array.from(quoteForm.querySelectorAll('#quoteChecklist .quote-item')).map(item => {
+                    const box = item.querySelector('input[type="checkbox"]');
+                    const qty = item.querySelector('input[type="number"]');
+                    if (!box || !box.checked) return '';
+                    return `${box.value}: ${qty && qty.value ? qty.value : '1'}`;
+                }).filter(Boolean);
+            }
+
+            function updateQuoteBrief() {
+                const path = pathInput.value;
+                const items = selectedChecklistItems();
+                selectedInput.value = items.join('; ');
+                const lines = [
+                    `Quote path: ${path}`,
+                    fieldValue('message') ? `Job description: ${fieldValue('message')}` : '',
+                    items.length ? `Checklist items: ${items.join('; ')}` : '',
+                    fieldValue('checklistNotes') ? `Checklist notes: ${fieldValue('checklistNotes')}` : '',
+                    fieldValue('town') ? `Town: ${fieldValue('town')}` : '',
+                    fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
+                    fieldValue('access') ? `Access: ${fieldValue('access')}` : '',
+                    fieldValue('timeline') ? `Timeline: ${fieldValue('timeline')}` : '',
+                    'Pricing instruction: Price this from the submitted scope only. Flag missing site details, permit or inspection needs, material assumptions, and anything that needs a site visit before a firm quote.'
+                ].filter(Boolean);
+                briefInput.value = lines.join('\n');
+                summary.textContent = lines.length > 1 ? lines.slice(0, -1).join('\n') : 'Your quote request summary will build here as you type or tap items.';
+            }
+
+            pathButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    pathInput.value = btn.dataset.quotePath;
+                    pathButtons.forEach(b => b.classList.toggle('active', b === btn));
+                    panels.forEach(panel => { panel.hidden = panel.dataset.quotePanel !== btn.dataset.quotePath; });
+                    updateQuoteBrief();
+                });
+            });
+
+            quoteForm.addEventListener('input', updateQuoteBrief);
+            quoteForm.addEventListener('change', updateQuoteBrief);
+            quoteForm.addEventListener('submit', updateQuoteBrief);
+            updateQuoteBrief();
+        }
 
         // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
