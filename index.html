@@ -1525,7 +1525,7 @@
                     <div class="section-label">About</div>
                     <h2 id="about-heading">Owner-Operated in Walpole</h2>
                     <p>I'm Kyle Kilroy. I run Kilroy Electrical Contracting LLC. When you call this number, you are talking to me.</p>
-                    <p>I would rather price the actual job than throw out a number that changes later. Send photos and details through the quote form, or call or text me and we will sort out what the job needs.</p>
+                    <p>I would rather price the actual job than throw out a number that changes later. Send the details through the quote form, text photos if you have them, or call me and we will sort out what the job needs.</p>
                     <div class="about-highlights">
                         <div class="about-highlight">
                             <div class="about-highlight-icon">&#10003;</div>
@@ -1648,7 +1648,7 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" enctype="multipart/form-data" id="contactForm">
+                <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" id="contactForm">
                     <input type="hidden" name="_subject" value="Quote request from Kilroy Electrical website">
                     <input type="hidden" name="quote_path" id="quotePath" value="Tap checklist">
                     <input type="hidden" name="story_branch" id="storyBranch" value="Add power or lighting">
@@ -1793,9 +1793,8 @@
                         <input type="email" id="email" name="email" placeholder="Your email address">
                     </div>
                     <div class="form-group">
-                        <label for="photos">Add photos if you can</label>
-                        <input type="file" id="photos" name="photos" accept="image/*" multiple>
-                        <p class="detail-prompts">Photos of the panel, work area, and access path help. If they do not attach here, send the form first, then text the photos to 781-492-4278.</p>
+                        <label>Photos</label>
+                        <p class="detail-prompts">Photos of the panel, work area, and access path help. Send this form first, then text the photos to <a href="sms:+17814924278">781-492-4278</a>.</p>
                     </div>
                     <div class="quote-summary" id="quoteSummary">Your request will show here as you fill it out.</div>
                     <p class="quote-note">No instant price here. This sends me the details so I can price the actual job. If you would rather talk first, use the phone button at the top.</p>
@@ -1933,11 +1932,6 @@
                 }).filter(Boolean);
             }
 
-            function photoCount() {
-                const input = document.getElementById('photos');
-                return input && input.files ? input.files.length : 0;
-            }
-
             function updateQuoteBrief() {
                 const items = selectedChecklistItems();
                 const categories = openCategories();
@@ -1955,7 +1949,6 @@
                     categories.length ? `Categories: ${categories.join('; ')}` : '',
                     items.length ? `Checklist items: ${items.join('; ')}` : '',
                     hasDescription ? `Job description: ${fieldValue('message')}` : '',
-                    photoCount() ? `Photos attached: ${photoCount()}` : '',
                     fieldValue('town') ? `Town: ${fieldValue('town')}` : '',
                     fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
                     fieldValue('access') ? `Access: ${fieldValue('access')}` : '',
