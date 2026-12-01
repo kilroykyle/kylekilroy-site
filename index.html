@@ -1151,10 +1151,36 @@
             font-weight: 700;
             cursor: pointer;
             text-align: left;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .story-branch::after {
+            content: "Tap to open";
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
         }
         .story-branch.active {
             border-color: var(--orange);
             background: rgba(242, 183, 5, 0.16);
+        }
+        .story-branch.active::after {
+            content: "Open";
+            color: var(--orange);
+        }
+        .quote-step-title {
+            color: white;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .category-status {
+            color: rgba(242, 183, 5, 0.92);
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin: -4px 0 14px;
         }
         .story-panel[hidden] { display: none; }
         .story-panel-title {
@@ -1283,6 +1309,9 @@
                 grid-template-columns: 1fr;
                 gap: 32px;
             }
+            .contact-form {
+                order: -1;
+            }
             .form-row {
                 grid-template-columns: 1fr;
             }
@@ -1323,7 +1352,7 @@
                 <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact">Quote</a></li>
             </ul>
             <a href="tel:7814924278" class="nav-cta">781-492-4278</a>
             <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -1352,7 +1381,7 @@
                     <p class="hero-subtitle">Residential and small commercial electrical work around Walpole and Norfolk County. Send the details and I will price the job from the actual scope.</p>
                     <div class="hero-actions">
                         <a href="tel:7814924278" class="btn-primary">Call or Text</a>
-                        <a href="#contact" class="btn-secondary">Build a Quote Request</a>
+                        <a href="#contact" class="btn-secondary">Start Quote Checklist</a>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -1589,7 +1618,7 @@
             <div class="section-header">
                 <div class="section-label">Get In Touch</div>
                 <h2 class="section-title" id="contact-heading">Build a Quote Request</h2>
-                <p class="section-subtitle">Describe the job or use the checklist. I will review the details and price the actual scope.</p>
+                <p class="section-subtitle">Start with the checklist, add details, or do both. I will review the details and price the actual scope.</p>
             </div>
             <div class="contact-inner">
                 <div>
@@ -1631,32 +1660,22 @@
                 </div>
                 <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" enctype="multipart/form-data" id="contactForm">
                     <input type="hidden" name="_subject" value="Quote request from Kilroy Electrical website">
-                    <input type="hidden" name="quote_path" id="quotePath" value="Describe it">
-                    <input type="hidden" name="story_branch" id="storyBranch" value="">
+                    <input type="hidden" name="quote_path" id="quotePath" value="Tap checklist">
+                    <input type="hidden" name="story_branch" id="storyBranch" value="Add power or lighting">
                     <input type="hidden" name="selected_items" id="selectedItems" value="">
                     <input type="hidden" name="ai_quote_brief" id="aiQuoteBrief" value="">
-                    <div class="quote-paths" role="tablist" aria-label="Quote request type">
-                        <button type="button" class="quote-path active" data-quote-path="Describe it">Describe it</button>
-                        <button type="button" class="quote-path" data-quote-path="Tap checklist">Tap checklist</button>
+                    <div class="quote-step-title">1. Pick what you need</div>
+                    <p class="detail-prompts">Tap one category or several. Open each one that fits, then check the items and quantities.</p>
+                    <p class="category-status" id="categoryStatus">1 category open. Tap more if the job covers more than one thing.</p>
+                    <div class="story-branches" aria-label="Quote categories">
+                        <button type="button" class="story-branch" data-story-branch="Something stopped working" aria-pressed="false">Something stopped working</button>
+                        <button type="button" class="story-branch active" data-story-branch="Add power or lighting" aria-pressed="true">Add power or lighting</button>
+                        <button type="button" class="story-branch" data-story-branch="Panel or service" aria-pressed="false">Panel or service</button>
+                        <button type="button" class="story-branch" data-story-branch="EV, generator, or big load" aria-pressed="false">EV, generator, or big load</button>
+                        <button type="button" class="story-branch" data-story-branch="Remodel or addition" aria-pressed="false">Remodel or addition</button>
+                        <button type="button" class="story-branch" data-story-branch="Outdoor or garage" aria-pressed="false">Outdoor or garage</button>
                     </div>
-                    <div class="quote-panel" data-quote-panel="Describe it">
-                        <p class="detail-prompts">Use this if the checklist does not fit. Tell me what you want changed, where it is, what is there now, where the panel is, rough distance, whether walls are finished or open, and anything damaged, crowded, wet, or unusual.</p>
-                        <div class="form-group">
-                            <label for="message">Describe the job in as much detail as you can</label>
-                            <textarea id="message" name="message" rows="7" placeholder="Example: I need a 240V outlet in my garage for an EV charger. The panel is in the basement about 40 feet away. Finished walls, no open ceiling. I can add photos of the panel and garage wall."></textarea>
-                        </div>
-                    </div>
-                    <div class="quote-panel" data-quote-panel="Tap checklist" hidden>
-                        <p class="detail-prompts">Pick the closest one. If none of these fit, use Describe it.</p>
-                        <div class="story-branches" aria-label="Quote story">
-                            <button type="button" class="story-branch active" data-story-branch="Something stopped working">Something stopped working</button>
-                            <button type="button" class="story-branch" data-story-branch="Add power or lighting">Add power or lighting</button>
-                            <button type="button" class="story-branch" data-story-branch="Panel or service">Panel or service</button>
-                            <button type="button" class="story-branch" data-story-branch="EV, generator, or big load">EV, generator, or big load</button>
-                            <button type="button" class="story-branch" data-story-branch="Remodel or addition">Remodel or addition</button>
-                            <button type="button" class="story-branch" data-story-branch="Outdoor or garage">Outdoor or garage</button>
-                        </div>
-                        <div class="story-panel" data-story-panel="Something stopped working">
+                    <div class="story-panel" data-story-panel="Something stopped working" hidden>
                             <div class="story-panel-title">What is acting up?</div>
                             <div class="quote-grid">
                                 <label class="quote-item"><input type="checkbox" value="Dead outlets or lights"> Dead outlets or lights <input type="number" min="1" value="1" aria-label="Dead outlets or lights quantity"></label>
@@ -1667,7 +1686,7 @@
                                 <label class="quote-item"><input type="checkbox" value="Partial power loss"> Partial power loss <input type="number" min="1" value="1" aria-label="Partial power loss quantity"></label>
                             </div>
                         </div>
-                        <div class="story-panel" data-story-panel="Add power or lighting" hidden>
+                        <div class="story-panel" data-story-panel="Add power or lighting">
                             <div class="story-panel-title">What should be added or changed?</div>
                             <div class="quote-grid">
                                 <label class="quote-item"><input type="checkbox" value="New outlets"> New outlets <input type="number" min="1" value="1" aria-label="New outlets quantity"></label>
@@ -1724,10 +1743,11 @@
                                 <label class="quote-item"><input type="checkbox" value="Trenching or conduit run"> Trenching or conduit <input type="number" min="1" value="1" aria-label="Trenching or conduit quantity"></label>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="checklistNotes">Anything else about the checklist items?</label>
-                            <textarea id="checklistNotes" name="checklist_notes" rows="3" placeholder="Locations, brands, fixture types, panel distance, what you do not want, or anything unusual."></textarea>
-                        </div>
+                    <div class="quote-step-title">2. Add details</div>
+                    <p class="detail-prompts">Use this with the checklist, or by itself if the checklist does not fit. Tell me where the work is, what is there now, where the panel is, rough distance, whether walls are finished or open, and anything damaged, crowded, wet, or unusual.</p>
+                    <div class="form-group">
+                        <label for="message">Describe the job in as much detail as you can</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Example: Kitchen outlets and recessed lights. Panel is in the basement about 30 feet away. Finished walls, attic access above. I do not want a new panel unless it is needed."></textarea>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
@@ -1896,25 +1916,30 @@
             const selectedInput = document.getElementById('selectedItems');
             const briefInput = document.getElementById('aiQuoteBrief');
             const summary = document.getElementById('quoteSummary');
-            const pathButtons = quoteForm.querySelectorAll('[data-quote-path]');
-            const panels = quoteForm.querySelectorAll('[data-quote-panel]');
             const branchInput = document.getElementById('storyBranch');
             const branchButtons = quoteForm.querySelectorAll('[data-story-branch]');
             const branchPanels = quoteForm.querySelectorAll('[data-story-panel]');
+            const categoryStatus = document.getElementById('categoryStatus');
 
             function fieldValue(id) {
                 const el = document.getElementById(id);
                 return el ? el.value.trim() : '';
             }
 
+            function openCategories() {
+                return Array.from(branchButtons)
+                    .filter(btn => btn.classList.contains('active'))
+                    .map(btn => btn.dataset.storyBranch);
+            }
+
             function selectedChecklistItems() {
-                const activePanel = quoteForm.querySelector('[data-story-panel]:not([hidden])');
-                const scope = activePanel || quoteForm;
-                return Array.from(scope.querySelectorAll('.quote-item')).map(item => {
+                return Array.from(quoteForm.querySelectorAll('.quote-item')).map(item => {
                     const box = item.querySelector('input[type="checkbox"]');
                     const qty = item.querySelector('input[type="number"]');
                     if (!box || !box.checked) return '';
-                    return `${box.value}: ${qty && qty.value ? qty.value : '1'}`;
+                    const panel = item.closest('[data-story-panel]');
+                    const category = panel ? panel.dataset.storyPanel : 'Checklist';
+                    return `${category}: ${box.value} x ${qty && qty.value ? qty.value : '1'}`;
                 }).filter(Boolean);
             }
 
@@ -1924,15 +1949,22 @@
             }
 
             function updateQuoteBrief() {
-                const path = pathInput.value;
                 const items = selectedChecklistItems();
+                const categories = openCategories();
+                const hasDescription = Boolean(fieldValue('message'));
+                pathInput.value = items.length && hasDescription ? 'Checklist and description' : items.length ? 'Tap checklist' : hasDescription ? 'Describe it' : 'Tap checklist';
+                branchInput.value = categories.join('; ');
                 selectedInput.value = items.join('; ');
+                if (categoryStatus) {
+                    categoryStatus.textContent = categories.length
+                        ? `${categories.length} ${categories.length === 1 ? 'category' : 'categories'} open. Tap more if the job covers more than one thing.`
+                        : 'No category open. Tap one or more categories to build the checklist.';
+                }
                 const lines = [
-                    `Quote path: ${path}`,
-                    branchInput.value ? `Story branch: ${branchInput.value}` : '',
-                    fieldValue('message') ? `Job description: ${fieldValue('message')}` : '',
+                    `Quote path: ${pathInput.value}`,
+                    categories.length ? `Categories: ${categories.join('; ')}` : '',
                     items.length ? `Checklist items: ${items.join('; ')}` : '',
-                    fieldValue('checklistNotes') ? `Checklist notes: ${fieldValue('checklistNotes')}` : '',
+                    hasDescription ? `Job description: ${fieldValue('message')}` : '',
                     photoCount() ? `Photos attached: ${photoCount()}` : '',
                     fieldValue('town') ? `Town: ${fieldValue('town')}` : '',
                     fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
@@ -1944,24 +1976,16 @@
                 summary.textContent = lines.length > 1 ? lines.slice(0, -1).join('\n') : 'Your request will show here as you fill it out.';
             }
 
-            pathButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    pathInput.value = btn.dataset.quotePath;
-                    pathButtons.forEach(b => b.classList.toggle('active', b === btn));
-                    panels.forEach(panel => { panel.hidden = panel.dataset.quotePanel !== btn.dataset.quotePath; });
-                    updateQuoteBrief();
-                });
-            });
-
             branchButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    branchInput.value = btn.dataset.storyBranch;
-                    branchButtons.forEach(b => b.classList.toggle('active', b === btn));
-                    branchPanels.forEach(panel => { panel.hidden = panel.dataset.storyPanel !== btn.dataset.storyBranch; });
+                    const isOpen = btn.classList.toggle('active');
+                    btn.setAttribute('aria-pressed', isOpen ? 'true' : 'false');
+                    branchPanels.forEach(panel => {
+                        if (panel.dataset.storyPanel === btn.dataset.storyBranch) panel.hidden = !isOpen;
+                    });
                     updateQuoteBrief();
                 });
             });
-            if (branchButtons.length) branchInput.value = branchButtons[0].dataset.storyBranch;
 
             quoteForm.addEventListener('input', updateQuoteBrief);
             quoteForm.addEventListener('change', updateQuoteBrief);
