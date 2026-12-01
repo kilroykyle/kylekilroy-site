@@ -1151,9 +1151,43 @@
             line-height: 1.5;
             margin: -6px 0 18px;
         }
+        .story-branches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .story-branch {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: white;
+            border-radius: 10px;
+            padding: 11px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+        }
+        .story-branch.active {
+            border-color: var(--orange);
+            background: rgba(242, 183, 5, 0.16);
+        }
+        .story-panel[hidden] { display: none; }
+        .story-panel-title {
+            color: white;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        .detail-prompts {
+            color: rgba(255, 255, 255, 0.68);
+            font-size: 0.88rem;
+            line-height: 1.55;
+            margin: -6px 0 16px;
+        }
         @media (max-width: 640px) {
             .quote-grid { grid-template-columns: 1fr; }
             .quote-paths { grid-template-columns: 1fr; }
+            .story-branches { grid-template-columns: 1fr; }
         }
 
         /* === SERVICE AREA === */
@@ -1605,9 +1639,10 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" id="contactForm">
+                <form class="contact-form" action="https://formspree.io/f/xbdawgne" method="POST" enctype="multipart/form-data" id="contactForm">
                     <input type="hidden" name="_subject" value="AI Quote Request from Kilroy Electrical website">
                     <input type="hidden" name="quote_path" id="quotePath" value="Describe it">
+                    <input type="hidden" name="story_branch" id="storyBranch" value="">
                     <input type="hidden" name="selected_items" id="selectedItems" value="">
                     <input type="hidden" name="ai_quote_brief" id="aiQuoteBrief" value="">
                     <div class="quote-paths" role="tablist" aria-label="Quote request type">
@@ -1615,33 +1650,93 @@
                         <button type="button" class="quote-path" data-quote-path="Tap checklist">Tap checklist</button>
                     </div>
                     <div class="quote-panel" data-quote-panel="Describe it">
+                        <p class="detail-prompts">Use this if the checklist does not fit, or if you are still figuring out what you want. More detail helps Kyle price the takeoff without guessing: what you want changed, where it is, what is there now, panel location and rough distance, finished or open walls, access to attic or basement, brands or fixture types, and anything that looks damaged, crowded, wet, or unusual.</p>
                         <div class="form-group">
-                            <label for="message">Describe the job</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Example: I need a 240V outlet in my garage for an EV charger. The panel is in the basement about 40 feet away. Finished walls, no open ceiling."></textarea>
+                            <label for="message">Describe the job in as much detail as you can</label>
+                            <textarea id="message" name="message" rows="7" placeholder="Example: I need a 240V outlet in my garage for an EV charger. The panel is in the basement about 40 feet away. Finished walls, no open ceiling. I can add photos of the panel and garage wall."></textarea>
                         </div>
                     </div>
                     <div class="quote-panel" data-quote-panel="Tap checklist" hidden>
-                        <div class="quote-grid" id="quoteChecklist">
-                            <label class="quote-item"><input type="checkbox" value="New outlets"> New outlets <input type="number" min="1" value="1" aria-label="New outlets quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="GFCI outlets"> GFCI outlets <input type="number" min="1" value="1" aria-label="GFCI outlets quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Switches or dimmers"> Switches or dimmers <input type="number" min="1" value="1" aria-label="Switches or dimmers quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Recessed lights"> Recessed lights <input type="number" min="1" value="4" aria-label="Recessed lights quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Light fixtures"> Light fixtures <input type="number" min="1" value="1" aria-label="Light fixtures quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Ceiling fans"> Ceiling fans <input type="number" min="1" value="1" aria-label="Ceiling fans quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="EV charger circuit"> EV charger circuit <input type="number" min="1" value="1" aria-label="EV charger circuit quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Panel upgrade or replacement"> Panel upgrade <input type="number" min="1" value="1" aria-label="Panel upgrade quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Subpanel"> Subpanel <input type="number" min="1" value="1" aria-label="Subpanel quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Generator inlet or interlock"> Generator hookup <input type="number" min="1" value="1" aria-label="Generator hookup quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Troubleshooting or repair"> Troubleshooting <input type="number" min="1" value="1" aria-label="Troubleshooting quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Smoke or CO detectors"> Smoke or CO detectors <input type="number" min="1" value="1" aria-label="Smoke or CO detectors quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Outdoor outlets or lighting"> Outdoor work <input type="number" min="1" value="1" aria-label="Outdoor work quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Kitchen or bath remodel wiring"> Kitchen or bath wiring <input type="number" min="1" value="1" aria-label="Kitchen or bath wiring quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Basement or addition wiring"> Basement or addition <input type="number" min="1" value="1" aria-label="Basement or addition quantity"></label>
-                            <label class="quote-item"><input type="checkbox" value="Service, meter, or underground work"> Service or underground <input type="number" min="1" value="1" aria-label="Service or underground quantity"></label>
+                        <p class="detail-prompts">Start with the closest story. The checklist will narrow from there. If none of these fit, switch back to Describe it and write it your way.</p>
+                        <div class="story-branches" aria-label="Quote story">
+                            <button type="button" class="story-branch active" data-story-branch="Something stopped working">Something stopped working</button>
+                            <button type="button" class="story-branch" data-story-branch="Add power or lighting">Add power or lighting</button>
+                            <button type="button" class="story-branch" data-story-branch="Panel or service">Panel or service</button>
+                            <button type="button" class="story-branch" data-story-branch="EV, generator, or big load">EV, generator, or big load</button>
+                            <button type="button" class="story-branch" data-story-branch="Remodel or addition">Remodel or addition</button>
+                            <button type="button" class="story-branch" data-story-branch="Outdoor or garage">Outdoor or garage</button>
+                        </div>
+                        <div class="story-panel" data-story-panel="Something stopped working">
+                            <div class="story-panel-title">What is acting up?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="Dead outlets or lights"> Dead outlets or lights <input type="number" min="1" value="1" aria-label="Dead outlets or lights quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Breaker trips"> Breaker trips <input type="number" min="1" value="1" aria-label="Breaker trips quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Flickering or buzzing"> Flickering or buzzing <input type="number" min="1" value="1" aria-label="Flickering or buzzing quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="GFCI will not reset"> GFCI will not reset <input type="number" min="1" value="1" aria-label="GFCI will not reset quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Sparking, heat, or burning smell"> Sparking or heat <input type="number" min="1" value="1" aria-label="Sparking or heat quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Partial power loss"> Partial power loss <input type="number" min="1" value="1" aria-label="Partial power loss quantity"></label>
+                            </div>
+                        </div>
+                        <div class="story-panel" data-story-panel="Add power or lighting" hidden>
+                            <div class="story-panel-title">What should be added or changed?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="New outlets"> New outlets <input type="number" min="1" value="1" aria-label="New outlets quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="GFCI outlets"> GFCI outlets <input type="number" min="1" value="1" aria-label="GFCI outlets quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Switches or dimmers"> Switches or dimmers <input type="number" min="1" value="1" aria-label="Switches or dimmers quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Recessed lights"> Recessed lights <input type="number" min="1" value="4" aria-label="Recessed lights quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Light fixtures"> Light fixtures <input type="number" min="1" value="1" aria-label="Light fixtures quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Ceiling fans"> Ceiling fans <input type="number" min="1" value="1" aria-label="Ceiling fans quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Dedicated circuits"> Dedicated circuits <input type="number" min="1" value="1" aria-label="Dedicated circuits quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Smoke or CO detectors"> Smoke or CO detectors <input type="number" min="1" value="1" aria-label="Smoke or CO detectors quantity"></label>
+                            </div>
+                        </div>
+                        <div class="story-panel" data-story-panel="Panel or service" hidden>
+                            <div class="story-panel-title">What panel or service work is in play?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="Panel upgrade or replacement"> Panel upgrade <input type="number" min="1" value="1" aria-label="Panel upgrade quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Subpanel"> Subpanel <input type="number" min="1" value="1" aria-label="Subpanel quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Service upgrade"> Service upgrade <input type="number" min="1" value="1" aria-label="Service upgrade quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Meter or pedestal work"> Meter or pedestal <input type="number" min="1" value="1" aria-label="Meter or pedestal quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Underground service or conduit"> Underground service <input type="number" min="1" value="1" aria-label="Underground service quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Panel labeling or cleanup"> Panel cleanup <input type="number" min="1" value="1" aria-label="Panel cleanup quantity"></label>
+                            </div>
+                        </div>
+                        <div class="story-panel" data-story-panel="EV, generator, or big load" hidden>
+                            <div class="story-panel-title">What load are we feeding?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="EV charger circuit"> EV charger circuit <input type="number" min="1" value="1" aria-label="EV charger circuit quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Generator inlet or interlock"> Generator hookup <input type="number" min="1" value="1" aria-label="Generator hookup quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Hot tub or pool equipment"> Hot tub or pool <input type="number" min="1" value="1" aria-label="Hot tub or pool quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="AC or heat pump disconnect"> AC disconnect <input type="number" min="1" value="1" aria-label="AC disconnect quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Workshop or welder circuit"> Workshop circuit <input type="number" min="1" value="1" aria-label="Workshop circuit quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Solar or battery coordination"> Solar or battery <input type="number" min="1" value="1" aria-label="Solar or battery quantity"></label>
+                            </div>
+                        </div>
+                        <div class="story-panel" data-story-panel="Remodel or addition" hidden>
+                            <div class="story-panel-title">What space is changing?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="Kitchen remodel wiring"> Kitchen wiring <input type="number" min="1" value="1" aria-label="Kitchen wiring quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Bathroom remodel wiring"> Bathroom wiring <input type="number" min="1" value="1" aria-label="Bathroom wiring quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Basement finish wiring"> Basement finish <input type="number" min="1" value="1" aria-label="Basement finish quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Addition wiring"> Addition wiring <input type="number" min="1" value="1" aria-label="Addition wiring quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Whole-room rewiring"> Room rewiring <input type="number" min="1" value="1" aria-label="Room rewiring quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Code corrections for remodel"> Code corrections <input type="number" min="1" value="1" aria-label="Code corrections quantity"></label>
+                            </div>
+                        </div>
+                        <div class="story-panel" data-story-panel="Outdoor or garage" hidden>
+                            <div class="story-panel-title">Where outside or in the garage?</div>
+                            <div class="quote-grid">
+                                <label class="quote-item"><input type="checkbox" value="Outdoor outlets"> Outdoor outlets <input type="number" min="1" value="1" aria-label="Outdoor outlets quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Outdoor lighting"> Outdoor lighting <input type="number" min="1" value="1" aria-label="Outdoor lighting quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Garage outlets or lighting"> Garage power <input type="number" min="1" value="1" aria-label="Garage power quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Shed or detached building power"> Shed power <input type="number" min="1" value="1" aria-label="Shed power quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Landscape lighting"> Landscape lighting <input type="number" min="1" value="1" aria-label="Landscape lighting quantity"></label>
+                                <label class="quote-item"><input type="checkbox" value="Trenching or conduit run"> Trenching or conduit <input type="number" min="1" value="1" aria-label="Trenching or conduit quantity"></label>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label for="checklistNotes">Anything else about the checklist items?</label>
-                            <textarea id="checklistNotes" name="checklist_notes" rows="3" placeholder="Locations, brands, fixture types, panel distance, or anything unusual."></textarea>
+                            <textarea id="checklistNotes" name="checklist_notes" rows="3" placeholder="Locations, brands, fixture types, panel distance, what you do not want, or anything unusual."></textarea>
                         </div>
                     </div>
                     <div class="form-row">
@@ -1697,8 +1792,13 @@
                         <label for="email">Email</label>
                         <input type="email" id="email" name="email" placeholder="Your email address">
                     </div>
+                    <div class="form-group">
+                        <label for="photos">Add photos if you can</label>
+                        <input type="file" id="photos" name="photos" accept="image/*" multiple>
+                        <p class="detail-prompts">Photos of the panel, work area, existing device, and access path help Kyle price the takeoff accurately. If photos do not attach here, send the form first, then text the photos to 781-492-4278.</p>
+                    </div>
                     <div class="quote-summary" id="quoteSummary">Your quote request summary will build here as you type or tap items.</div>
-                    <p class="quote-note">This does not give an instant price. It sends the details to Kyle for review and pricing, so the quote is based on the actual job instead of a generic range.</p>
+                    <p class="quote-note">This does not give an instant price. It sends the details to Kyle for review and pricing, so the quote is based on the actual job instead of a generic range. If you would rather talk first, the phone button at the top reaches Kyle directly.</p>
                     <button type="submit" class="form-submit">Send Quote Request</button>
                 </form>
             </div>
@@ -1808,6 +1908,9 @@
             const summary = document.getElementById('quoteSummary');
             const pathButtons = quoteForm.querySelectorAll('[data-quote-path]');
             const panels = quoteForm.querySelectorAll('[data-quote-panel]');
+            const branchInput = document.getElementById('storyBranch');
+            const branchButtons = quoteForm.querySelectorAll('[data-story-branch]');
+            const branchPanels = quoteForm.querySelectorAll('[data-story-panel]');
 
             function fieldValue(id) {
                 const el = document.getElementById(id);
@@ -1815,12 +1918,19 @@
             }
 
             function selectedChecklistItems() {
-                return Array.from(quoteForm.querySelectorAll('#quoteChecklist .quote-item')).map(item => {
+                const activePanel = quoteForm.querySelector('[data-story-panel]:not([hidden])');
+                const scope = activePanel || quoteForm;
+                return Array.from(scope.querySelectorAll('.quote-item')).map(item => {
                     const box = item.querySelector('input[type="checkbox"]');
                     const qty = item.querySelector('input[type="number"]');
                     if (!box || !box.checked) return '';
                     return `${box.value}: ${qty && qty.value ? qty.value : '1'}`;
                 }).filter(Boolean);
+            }
+
+            function photoCount() {
+                const input = document.getElementById('photos');
+                return input && input.files ? input.files.length : 0;
             }
 
             function updateQuoteBrief() {
@@ -1829,9 +1939,11 @@
                 selectedInput.value = items.join('; ');
                 const lines = [
                     `Quote path: ${path}`,
+                    branchInput.value ? `Story branch: ${branchInput.value}` : '',
                     fieldValue('message') ? `Job description: ${fieldValue('message')}` : '',
                     items.length ? `Checklist items: ${items.join('; ')}` : '',
                     fieldValue('checklistNotes') ? `Checklist notes: ${fieldValue('checklistNotes')}` : '',
+                    photoCount() ? `Photos attached: ${photoCount()}` : '',
                     fieldValue('town') ? `Town: ${fieldValue('town')}` : '',
                     fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
                     fieldValue('access') ? `Access: ${fieldValue('access')}` : '',
@@ -1850,6 +1962,16 @@
                     updateQuoteBrief();
                 });
             });
+
+            branchButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    branchInput.value = btn.dataset.storyBranch;
+                    branchButtons.forEach(b => b.classList.toggle('active', b === btn));
+                    branchPanels.forEach(panel => { panel.hidden = panel.dataset.storyPanel !== btn.dataset.storyBranch; });
+                    updateQuoteBrief();
+                });
+            });
+            if (branchButtons.length) branchInput.value = branchButtons[0].dataset.storyBranch;
 
             quoteForm.addEventListener('input', updateQuoteBrief);
             quoteForm.addEventListener('change', updateQuoteBrief);
