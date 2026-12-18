@@ -2637,6 +2637,19 @@
                             </select>
                         </div>
                     </div>
+                    <div class="form-group">
+                        <label for="heardAbout">How did you hear about us?</label>
+                        <select id="heardAbout" name="heard_about">
+                            <option value="">Select one...</option>
+                            <option>Yard sign</option>
+                            <option>Google search</option>
+                            <option>Google Maps or Google profile</option>
+                            <option>Friend, neighbor, or family</option>
+                            <option>Past customer</option>
+                            <option>Truck or van</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Name</label>
@@ -2814,6 +2827,7 @@
                     fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
                     fieldValue('access') ? `Access: ${fieldValue('access')}` : '',
                     fieldValue('timeline') ? `Timeline: ${fieldValue('timeline')}` : '',
+                    fieldValue('heardAbout') ? `Heard about us: ${fieldValue('heardAbout')}` : '',
                     'Pricing note: Use the submitted details only. Flag anything missing, permit or inspection needs, material assumptions, and anything that needs a site visit before a firm quote.'
                 ].filter(Boolean);
                 briefInput.value = lines.join('\n');
