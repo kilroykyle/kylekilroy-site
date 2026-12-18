@@ -1333,7 +1333,335 @@
             body { font-size: 12pt; padding-bottom: 0; }
             a[href^="tel:"]::after { content: " (" attr(href) ")"; }
         }
+
+        /* === MOTION & POLISH === */
+        /* Button press feedback */
+        .btn-primary:active,
+        .btn-secondary:active,
+        .nav-cta:active,
+        .form-submit:active {
+            transform: translateY(0) scale(0.98);
+            transition-duration: 0.08s;
+        }
+
+        /* Nav: active section underline */
+        .nav-links a.active {
+            color: var(--blue);
+        }
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* Service cards: icon lights up on hover */
+        .service-icon {
+            transition: background var(--transition), color var(--transition), transform var(--transition);
+        }
+        @media (hover: hover) {
+            .service-card:hover .service-icon {
+                background: var(--orange);
+                color: #111111;
+                transform: scale(1.06) rotate(-4deg);
+            }
+            .story-branch:hover:not(.active),
+            .quote-item:hover,
+            .quote-path:hover:not(.active) {
+                border-color: rgba(255, 255, 255, 0.32);
+                background: rgba(255, 255, 255, 0.09);
+            }
+            .story-branch:hover {
+                transform: translateY(-1px);
+            }
+            .faq-question:hover .faq-icon {
+                background: var(--orange-glow);
+                color: var(--text-primary);
+            }
+            .faq-item.open .faq-question:hover .faq-icon {
+                background: var(--blue);
+                color: white;
+            }
+        }
+
+        /* Touch screens: no stuck hover lifts, show photo captions, press feedback instead */
+        @media (hover: none) {
+            .service-card:hover,
+            .stat:hover,
+            .review-card:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            .service-card:hover { border-color: var(--border); }
+            .service-card:hover::before { opacity: 0; }
+            .portfolio-item:hover img { transform: none; }
+            .portfolio-overlay {
+                opacity: 1;
+                background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 45%);
+                padding: 16px 18px;
+            }
+            .service-card:active {
+                transform: scale(0.99);
+                border-color: var(--orange);
+            }
+        }
+
+        /* Contact links: readable hover on the dark background */
+        .contact-method a:hover {
+            color: var(--orange);
+        }
+        .contact-method-icon {
+            transition: background var(--transition), color var(--transition);
+        }
+        .contact-method:hover .contact-method-icon {
+            background: rgba(242, 183, 5, 0.16);
+            color: var(--orange);
+        }
+
+        /* Photo tiles: placeholder tone while images load */
+        .portfolio-item {
+            background-color: rgba(120, 110, 95, 0.12);
+        }
+
+        /* Mobile nav: smooth open and close, menu icon turns into an X */
+        .nav-toggle svg line {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+        }
+        .nav-toggle[aria-expanded="true"] svg line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] svg line:nth-child(2) { opacity: 0; }
+        .nav-toggle[aria-expanded="true"] svg line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: flex;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                pointer-events: none;
+                transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
+            }
+            .nav-links.open {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+                transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+            }
+            .nav-links li {
+                opacity: 0;
+                transform: translateY(-6px);
+                transition: opacity 0.25s ease, transform 0.25s ease;
+            }
+            .nav-links.open li {
+                opacity: 1;
+                transform: none;
+            }
+            .nav-links.open li:nth-child(2) { transition-delay: 0.03s; }
+            .nav-links.open li:nth-child(3) { transition-delay: 0.06s; }
+            .nav-links.open li:nth-child(4) { transition-delay: 0.09s; }
+            .nav-links.open li:nth-child(5) { transition-delay: 0.12s; }
+            .nav-links.open li:nth-child(6) { transition-delay: 0.15s; }
+        }
+
+        /* FAQ: answer text fades in as it opens */
+        .faq-answer-inner {
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .faq-item.open .faq-answer-inner {
+            opacity: 1;
+            transform: none;
+            transition-delay: 0.08s;
+        }
+
+        /* Quote builder: smooth category panels and checked items */
+        .story-branch,
+        .quote-path {
+            transition: border-color var(--transition), background var(--transition), transform var(--transition);
+        }
+        .story-branch:active,
+        .quote-path:active {
+            transform: scale(0.98);
+        }
+        .story-panel:not([hidden]) {
+            animation: panel-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+        @keyframes panel-in {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: none; }
+        }
+        .quote-item {
+            cursor: pointer;
+            transition: border-color var(--transition), background var(--transition);
+        }
+        .quote-item.checked {
+            border-color: var(--orange);
+            background: rgba(242, 183, 5, 0.12);
+            color: white;
+        }
+        .quote-item.checked input[type="checkbox"] {
+            animation: check-pop 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes check-pop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+        .quote-summary {
+            transition: border-color 0.4s ease, background 0.4s ease;
+        }
+        .quote-summary.updated {
+            border-color: rgba(242, 183, 5, 0.7);
+            background: rgba(242, 183, 5, 0.14);
+            transition-duration: 0.1s;
+        }
+
+        /* Submit button: loading spinner */
+        .form-submit {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .form-submit .btn-spinner {
+            width: 18px;
+            height: 18px;
+            border: 2.5px solid rgba(17, 17, 17, 0.25);
+            border-top-color: #111111;
+            border-radius: 50%;
+            display: none;
+            animation: spin 0.7s linear infinite;
+        }
+        .form-submit.is-loading {
+            cursor: progress;
+            opacity: 0.92;
+            transform: none;
+        }
+        .form-submit.is-loading .btn-spinner { display: inline-block; }
+        .form-submit:disabled:hover { transform: none; background: var(--orange); }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) {
+            .form-submit .btn-spinner { animation: spin 1.4s linear infinite !important; animation-duration: 1.4s !important; animation-iteration-count: infinite !important; }
+        }
+        .form-error {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(248, 113, 113, 0.5);
+            background: rgba(248, 113, 113, 0.1);
+            color: #fecaca;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .form-error.show {
+            display: block;
+            animation: panel-in 0.3s ease both;
+        }
+        .form-error a { color: white; text-decoration: underline; }
+
+        /* Quote form: sent checkmark */
+        .form-success { display: none; }
+        .contact-form.is-sent > *:not(.form-success) { display: none !important; }
+        .contact-form.is-sent .form-success {
+            display: block;
+            text-align: center;
+            padding: 28px 8px 12px;
+            animation: panel-in 0.4s ease both;
+        }
+        .success-check {
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        .success-check circle {
+            fill: rgba(242, 183, 5, 0.12);
+            stroke: var(--orange);
+            stroke-width: 3;
+            stroke-dasharray: 160;
+            stroke-dashoffset: 160;
+            animation: draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.1s forwards;
+        }
+        .success-check path {
+            fill: none;
+            stroke: var(--orange);
+            stroke-width: 4.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: draw 0.4s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+        }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .form-success h3 {
+            font-family: 'Barlow Condensed', 'Inter', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            color: white;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .form-success p {
+            color: rgba(255, 255, 255, 0.72);
+            line-height: 1.65;
+            max-width: 380px;
+            margin: 0 auto 10px;
+        }
+        .form-success p a { color: var(--orange); font-weight: 700; }
+        .form-reset {
+            margin-top: 14px;
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color var(--transition), color var(--transition), background var(--transition);
+        }
+        .form-reset:hover {
+            border-color: var(--orange);
+            color: white;
+            background: rgba(242, 183, 5, 0.08);
+        }
+
+        /* Page load and scroll reveals (only when motion is allowed and scripts run) */
+        .js-motion .hero-text > *,
+        .js-motion .hero-image {
+            animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .js-motion .hero-text > *:nth-child(2) { animation-delay: 0.08s; }
+        .js-motion .hero-text > *:nth-child(3) { animation-delay: 0.16s; }
+        .js-motion .hero-text > *:nth-child(4) { animation-delay: 0.24s; }
+        .js-motion .hero-text > *:nth-child(5) { animation-delay: 0.32s; }
+        .js-motion .hero-image { animation-delay: 0.2s; }
+        @keyframes rise-in {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: none; }
+        }
+        .js-motion .reveal:not(.in) {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        .js-motion .reveal.revealing {
+            transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) !important;
+            transition-delay: var(--reveal-delay, 0s) !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .js-motion .reveal:not(.in) { opacity: 1; transform: none; }
+            .js-motion .hero-text > *, .js-motion .hero-image { animation: none; }
+        }
     </style>
+    <script>
+        // Turn on entrance animations only when scripts run and the visitor allows motion
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('js-motion');
+        }
+    </script>
 </head>
 <body>
     <!-- Skip Navigation -->
@@ -1634,6 +1962,15 @@
                                 <div class="contact-method-value"><a href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">View profile and reviews</a></div>
                             </div>
                         </div>
+                        <!-- Estimate booking slot: when the Google booking page is ready, uncomment this block and put the booking page address in href.
+                        <div class="contact-method">
+                            <div class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></div>
+                            <div>
+                                <div class="contact-method-label">Estimate Visit</div>
+                                <div class="contact-method-value"><a href="" target="_blank" rel="noopener">Book a time</a></div>
+                            </div>
+                        </div>
+                        -->
                         <div class="contact-method">
                             <div class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
                             <div>
@@ -1988,6 +2325,186 @@
                 }
             });
         });
+
+        // ===== Motion and polish =====
+        const motionOK = document.documentElement.classList.contains('js-motion');
+
+        // Mobile menu: close with Escape or a tap outside
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && links.classList.contains('open')) {
+                links.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.focus();
+            }
+        });
+        document.addEventListener('click', (e) => {
+            if (links.classList.contains('open') && !nav.contains(e.target)) {
+                links.classList.remove('open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // FAQ: keep an open answer the right height if the screen size changes
+        window.addEventListener('resize', () => {
+            document.querySelectorAll('.faq-item.open .faq-answer').forEach(a => {
+                a.style.maxHeight = a.scrollHeight + 'px';
+            });
+        }, { passive: true });
+
+        // Nav: underline the section you are looking at
+        const navLinkMap = {};
+        links.querySelectorAll('a[href^="#"]').forEach(a => { navLinkMap[a.getAttribute('href').slice(1)] = a; });
+        if ('IntersectionObserver' in window) {
+            const spy = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const link = navLinkMap[entry.target.id];
+                    if (!link) return;
+                    if (entry.isIntersecting) {
+                        Object.values(navLinkMap).forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            Object.keys(navLinkMap).forEach(id => {
+                const section = document.getElementById(id);
+                if (section) spy.observe(section);
+            });
+        }
+
+        // Scroll reveals, staggered within each group
+        if (motionOK) {
+            const groups = [
+                '.trust-item',
+                '.section-header',
+                '.services-grid > .service-card',
+                '.portfolio-grid > .portfolio-item',
+                '.about-image', '.about-content',
+                '.faq-list > .faq-item',
+                '.contact-info-card', '.service-area', '.contact-form'
+            ];
+            const revealIO = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    el.classList.add('revealing', 'in');
+                    revealIO.unobserve(el);
+                    const delay = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
+                    setTimeout(() => el.classList.remove('revealing'), 700 + delay * 1000);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            groups.forEach(sel => {
+                document.querySelectorAll(sel).forEach((el, i) => {
+                    el.classList.add('reveal');
+                    el.style.setProperty('--reveal-delay', (Math.min(i % 6, 5) * 0.07).toFixed(2) + 's');
+                    revealIO.observe(el);
+                });
+            });
+        }
+
+        // Quote form: highlight checked items, flash the summary, send without leaving the page
+        if (quoteForm) {
+            const summaryBox = document.getElementById('quoteSummary');
+            let flashTimer;
+            function flashSummary() {
+                if (!summaryBox) return;
+                summaryBox.classList.add('updated');
+                clearTimeout(flashTimer);
+                flashTimer = setTimeout(() => summaryBox.classList.remove('updated'), 220);
+            }
+            function syncChecked() {
+                quoteForm.querySelectorAll('.quote-item').forEach(item => {
+                    const box = item.querySelector('input[type="checkbox"]');
+                    item.classList.toggle('checked', !!(box && box.checked));
+                });
+            }
+            quoteForm.addEventListener('change', (e) => {
+                if (e.target.matches('input[type="checkbox"]')) {
+                    syncChecked();
+                    flashSummary();
+                }
+            });
+            quoteForm.querySelectorAll('[data-story-branch]').forEach(btn => btn.addEventListener('click', flashSummary));
+            syncChecked();
+
+            // Submit button gets a spinner
+            const submitBtn = quoteForm.querySelector('.form-submit');
+            const submitLabel = submitBtn.textContent.trim();
+            submitBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span class="btn-label"></span>';
+            const submitText = submitBtn.querySelector('.btn-label');
+            submitText.textContent = submitLabel;
+
+            // Error note and sent panel
+            const errorBox = document.createElement('div');
+            errorBox.className = 'form-error';
+            errorBox.setAttribute('role', 'alert');
+            errorBox.innerHTML = 'That did not go through. Check your connection and try again, or call or text <a href="tel:7814924278">781-492-4278</a>.';
+            submitBtn.insertAdjacentElement('afterend', errorBox);
+
+            const success = document.createElement('div');
+            success.className = 'form-success';
+            success.setAttribute('aria-live', 'polite');
+            success.innerHTML =
+                '<svg class="success-check" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M17 29l7.5 7.5L39.5 21"/></svg>' +
+                '<h3 tabindex="-1">Request Sent</h3>' +
+                '<p>Thanks. I will look over the details and get back to you.</p>' +
+                '<p>If you have photos of the panel or work area, text them to <a href="sms:+17814924278">781-492-4278</a>.</p>' +
+                '<button type="button" class="form-reset">Start a new request</button>';
+            quoteForm.appendChild(success);
+
+            function setLoading(on) {
+                submitBtn.disabled = on;
+                submitBtn.classList.toggle('is-loading', on);
+                submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+                submitText.textContent = on ? 'Sending...' : submitLabel;
+            }
+
+            let sending = false;
+            quoteForm.addEventListener('submit', (e) => {
+                if (!window.fetch || !window.FormData) return; // older browsers post the normal way
+                e.preventDefault();
+                if (sending) return;
+                sending = true;
+                errorBox.classList.remove('show');
+                setLoading(true);
+                const controller = 'AbortController' in window ? new AbortController() : null;
+                const timeout = controller ? setTimeout(() => controller.abort(), 20000) : null;
+                fetch(quoteForm.action, {
+                    method: 'POST',
+                    body: new FormData(quoteForm),
+                    headers: { 'Accept': 'application/json' },
+                    signal: controller ? controller.signal : undefined
+                }).then(res => {
+                    clearTimeout(timeout);
+                    if (res.ok) {
+                        quoteForm.classList.add('is-sent');
+                        const top = quoteForm.getBoundingClientRect().top + window.pageYOffset - nav.offsetHeight - 16;
+                        window.scrollTo({ top, behavior: motionOK ? 'smooth' : 'auto' });
+                        success.querySelector('h3').focus({ preventScroll: true });
+                        sending = false;
+                        setLoading(false);
+                    } else {
+                        // Let the form post the normal way so the request is not lost
+                        HTMLFormElement.prototype.submit.call(quoteForm);
+                    }
+                }).catch(() => {
+                    clearTimeout(timeout);
+                    sending = false;
+                    setLoading(false);
+                    errorBox.classList.add('show');
+                });
+            });
+
+            success.querySelector('.form-reset').addEventListener('click', () => {
+                quoteForm.reset();
+                quoteForm.classList.remove('is-sent');
+                syncChecked();
+                quoteForm.dispatchEvent(new Event('change'));
+                const top = quoteForm.getBoundingClientRect().top + window.pageYOffset - nav.offsetHeight - 16;
+                window.scrollTo({ top, behavior: motionOK ? 'smooth' : 'auto' });
+            });
+        }
     </script>
 </body>
 </html>
