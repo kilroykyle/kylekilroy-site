@@ -1,4 +1,20 @@
+# Security headers for every page. Inline script hashes must match the pages:
+# run `python3 csp-hashes.py <repo>` (kept in the project's website folder) before each release.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-AUzgWXP5GyW0Zl6YP+KInm/JNEDfCaiSt0IFUsXtqb4=' 'sha256-ZJMZluGmv8HIXuvkNudWhVLX+4/0V2LqXSnZvfHk6Ik=' https://static.cloudflareinsights.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; frame-ancestors 'none'
+
+# The hidden game runs in a frame on the home page, so it gets its own policy.
 /games/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-NDyjcby6ThYeeElsOUl8L7ziBpOXjv0Gf7VUOdBnwqw='; connect-src 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'self'
   X-Robots-Tag: noindex, nofollow
 
 https://:project.pages.dev/*

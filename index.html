@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Preload hero image for fast LCP -->
     <link rel="preload" as="image" href="images/real-crew.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- LocalBusiness + Electrician Schema -->
     <script type="application/ld+json">
@@ -163,17 +163,20 @@
             --blue: #111111;
             --blue-light: #2b2b2b;
             --blue-glow: rgba(17, 17, 17, 0.08);
-            --orange: #f2b705;
-            --orange-light: #ffc61a;
-            --orange-glow: rgba(242, 183, 5, 0.16);
-            --bg: #f7f4ee;
+            --orange: #F13F22;
+            --orange-light: #FF5A3D;
+            --orange-dark: #D23A1E;
+            --orange-darker: #B3311A;
+            --orange-glow: rgba(241, 63, 34, 0.16);
+            --mist: #F2F2F0;
+            --bg: #ffffff;
             --bg-white: #ffffff;
             --bg-dark: #111111;
-            --text-primary: #171717;
-            --text-secondary: #55504a;
-            --text-muted: #777066;
-            --border: #ded6c8;
-            --border-light: #ece5d8;
+            --text-primary: #111111;
+            --text-secondary: #5C5C5C;
+            --text-muted: #5C5C5C;
+            --border: #DEDEDA;
+            --border-light: #ECECE8;
             --radius: 10px;
             --radius-lg: 16px;
             --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
@@ -274,10 +277,10 @@
         .nav {
             position: sticky;
             top: 0;
-            background: rgba(247, 244, 238, 0.94);
+            background: rgba(17, 17, 17, 0.97);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid #2a2a2a;
             z-index: 1000;
             transition: box-shadow var(--transition);
         }
@@ -311,7 +314,7 @@
         .nav-links a {
             font-size: 0.9375rem;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: rgba(255, 255, 255, 0.82);
             transition: color var(--transition);
             position: relative;
         }
@@ -327,7 +330,7 @@
             transition: width var(--transition);
         }
         .nav-links a:hover {
-            color: var(--blue);
+            color: #ffffff;
         }
         .nav-links a:hover::after {
             width: 100%;
@@ -336,7 +339,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--blue);
+            background: var(--orange-dark);
             color: white !important;
             padding: 10px 20px;
             border-radius: 8px;
@@ -346,7 +349,7 @@
             box-shadow: none;
         }
         .nav-cta:hover {
-            background: var(--blue-light);
+            background: var(--orange-darker);
             transform: translateY(-1px);
             box-shadow: none;
         }
@@ -359,7 +362,7 @@
             border: none;
             cursor: pointer;
             padding: 8px;
-            color: var(--text-primary);
+            color: #ffffff;
         }
         .nav-toggle svg {
             width: 24px;
@@ -368,7 +371,7 @@
 
         /* === HERO === */
         .hero {
-            background: linear-gradient(135deg, #111111 0%, #191919 58%, #26221b 100%);
+            background: #111111;
             border-bottom: 6px solid var(--orange);
             color: white;
             padding: 80px 24px 100px;
@@ -380,7 +383,6 @@
             position: absolute;
             inset: 0;
             background:
-                radial-gradient(ellipse at 18% 42%, rgba(242, 183, 5, 0.13) 0%, transparent 58%),
                 linear-gradient(115deg, transparent 0 62%, rgba(255,255,255,0.035) 62% 63%, transparent 63% 100%);
             pointer-events: none;
         }
@@ -422,12 +424,12 @@
             margin-bottom: 22px;
         }
         .hero h1 {
-            font-family: 'Barlow Condensed', 'Inter', sans-serif;
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
             font-size: clamp(3rem, 6vw, 5.25rem);
-            font-weight: 700;
             line-height: 0.98;
             margin-bottom: 20px;
-            letter-spacing: 0.01em;
+            letter-spacing: normal;
             text-transform: uppercase;
         }
         .hero h1 .accent {
@@ -449,8 +451,8 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: var(--orange);
-            color: #111111;
+            background: var(--orange-dark);
+            color: #ffffff;
             padding: 14px 28px;
             border-radius: 10px;
             font-weight: 700;
@@ -461,7 +463,7 @@
             cursor: pointer;
         }
         .btn-primary:hover {
-            background: var(--orange-light);
+            background: var(--orange-darker);
             transform: translateY(-2px);
             box-shadow: none;
         }
@@ -509,7 +511,7 @@
             gap: 8px;
         }
         .hero-image-badge .stars {
-            color: #f59e0b;
+            color: var(--orange);
         }
 
         /* === TRUST BAR === */
@@ -593,7 +595,7 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: #8a5a00;
+            color: var(--orange-dark);
             margin-bottom: 12px;
         }
         .section-label::before,
@@ -607,14 +609,18 @@
             display: none;
         }
         .section-title {
-            font-family: 'Barlow Condensed', 'Inter', sans-serif;
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
             font-size: clamp(2.25rem, 4vw, 3.4rem);
-            font-weight: 700;
             color: var(--text-primary);
             line-height: 1.05;
-            letter-spacing: 0.01em;
+            letter-spacing: normal;
             text-transform: uppercase;
         }
+        .form-group label .optional { font-weight: 400; opacity: 0.7; }
+        .hp-field { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+        .section-title .accent,
+        .about-content h2 .accent { color: var(--orange); }
         .section-subtitle {
             font-size: 1.0625rem;
             color: var(--text-secondary);
@@ -772,7 +778,7 @@
             box-shadow: var(--shadow-lg);
         }
         .review-stars {
-            color: #f59e0b;
+            color: var(--orange);
             font-size: 1.125rem;
             margin-bottom: 16px;
             letter-spacing: 2px;
@@ -831,11 +837,12 @@
             width: 100%;
         }
         .about-content h2 {
+            font-family: 'Anton', 'Inter', sans-serif;
             font-size: clamp(1.75rem, 3vw, 2.25rem);
-            font-weight: 800;
+            font-weight: 400;
             margin-bottom: 20px;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: uppercase;
         }
         .about-content p {
             color: var(--text-secondary);
@@ -938,7 +945,7 @@
             color: white;
         }
         .contact .section-label {
-            color: var(--orange-light);
+            color: var(--orange);
         }
         .contact .section-title {
             color: white;
@@ -1036,7 +1043,7 @@
             outline: none;
             border-color: var(--orange);
             background: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.18);
+            box-shadow: 0 0 0 3px rgba(241, 63, 34, 0.18);
         }
         .form-group select option {
             background: var(--bg-dark);
@@ -1052,8 +1059,8 @@
             padding: 14px 28px;
             border: none;
             border-radius: 10px;
-            background: var(--orange);
-            color: #111111;
+            background: var(--orange-dark);
+            color: #ffffff;
             font-size: 1rem;
             font-weight: 700;
             font-family: inherit;
@@ -1062,7 +1069,7 @@
             box-shadow: none;
         }
         .form-submit:hover {
-            background: var(--orange-light);
+            background: var(--orange-darker);
             transform: translateY(-2px);
             box-shadow: none;
         }
@@ -1084,7 +1091,7 @@
         }
         .quote-path.active {
             border-color: var(--orange);
-            background: rgba(242, 183, 5, 0.16);
+            background: rgba(241, 63, 34, 0.16);
             color: white;
         }
         .quote-panel[hidden] { display: none; }
@@ -1123,8 +1130,8 @@
             font-family: inherit;
         }
         .quote-summary {
-            border: 1px solid rgba(242, 183, 5, 0.35);
-            background: rgba(242, 183, 5, 0.09);
+            border: 1px solid rgba(241, 63, 34, 0.35);
+            background: rgba(241, 63, 34, 0.09);
             border-radius: 10px;
             padding: 14px;
             margin-bottom: 18px;
@@ -1168,11 +1175,11 @@
         }
         .story-branch.active {
             border-color: var(--orange);
-            background: rgba(242, 183, 5, 0.16);
+            background: rgba(241, 63, 34, 0.16);
         }
         .story-branch.active::after {
             content: "Open";
-            color: var(--orange);
+            color: #ffffff;
         }
         .quote-step-title {
             color: white;
@@ -1181,7 +1188,7 @@
             margin-bottom: 8px;
         }
         .category-status {
-            color: rgba(242, 183, 5, 0.92);
+            color: #ffffff;
             font-size: 0.88rem;
             font-weight: 700;
             margin: -4px 0 14px;
@@ -1261,11 +1268,11 @@
                 top: 100%;
                 left: 0;
                 right: 0;
-                background: white;
+                background: #111111;
                 flex-direction: column;
                 padding: 24px;
                 gap: 20px;
-                border-bottom: 1px solid var(--border);
+                border-bottom: 3px solid var(--orange);
                 box-shadow: var(--shadow-lg);
             }
             .nav-links.open {
@@ -1346,7 +1353,7 @@
 
         /* Nav: active section underline */
         .nav-links a.active {
-            color: var(--blue);
+            color: #ffffff;
         }
         .nav-links a.active::after {
             width: 100%;
@@ -1411,7 +1418,7 @@
             transition: background var(--transition), color var(--transition);
         }
         .contact-method:hover .contact-method-icon {
-            background: rgba(242, 183, 5, 0.16);
+            background: rgba(241, 63, 34, 0.16);
             color: var(--orange);
         }
 
@@ -1495,7 +1502,7 @@
         }
         .quote-item.checked {
             border-color: var(--orange);
-            background: rgba(242, 183, 5, 0.12);
+            background: rgba(241, 63, 34, 0.12);
             color: white;
         }
         .quote-item.checked input[type="checkbox"] {
@@ -1510,8 +1517,8 @@
             transition: border-color 0.4s ease, background 0.4s ease;
         }
         .quote-summary.updated {
-            border-color: rgba(242, 183, 5, 0.7);
-            background: rgba(242, 183, 5, 0.14);
+            border-color: rgba(241, 63, 34, 0.7);
+            background: rgba(241, 63, 34, 0.14);
             transition-duration: 0.1s;
         }
 
@@ -1526,8 +1533,8 @@
         .form-submit .btn-spinner {
             width: 18px;
             height: 18px;
-            border: 2.5px solid rgba(17, 17, 17, 0.25);
-            border-top-color: #111111;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
             border-radius: 50%;
             display: none;
             animation: spin 0.7s linear infinite;
@@ -1538,7 +1545,7 @@
             transform: none;
         }
         .form-submit.is-loading .btn-spinner { display: inline-block; }
-        .form-submit:disabled:hover { transform: none; background: var(--orange); }
+        .form-submit:disabled:hover { transform: none; background: var(--orange-dark); }
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) {
             .form-submit .btn-spinner { animation: spin 1.4s linear infinite !important; animation-duration: 1.4s !important; animation-iteration-count: infinite !important; }
@@ -1576,7 +1583,7 @@
             display: block;
         }
         .success-check circle {
-            fill: rgba(242, 183, 5, 0.12);
+            fill: rgba(241, 63, 34, 0.12);
             stroke: var(--orange);
             stroke-width: 3;
             stroke-dasharray: 160;
@@ -1595,11 +1602,11 @@
         }
         @keyframes draw { to { stroke-dashoffset: 0; } }
         .form-success h3 {
-            font-family: 'Barlow Condensed', 'Inter', sans-serif;
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
             font-size: 2rem;
-            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.01em;
+            letter-spacing: normal;
             color: white;
             margin-bottom: 10px;
             outline: none;
@@ -1610,7 +1617,7 @@
             max-width: 380px;
             margin: 0 auto 10px;
         }
-        .form-success p a { color: var(--orange); font-weight: 700; }
+        .form-success p a { color: #ffffff; font-weight: 700; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 3px; }
         .form-reset {
             margin-top: 14px;
             background: none;
@@ -1626,7 +1633,7 @@
         .form-reset:hover {
             border-color: var(--orange);
             color: white;
-            background: rgba(242, 183, 5, 0.08);
+            background: rgba(241, 63, 34, 0.08);
         }
 
         /* Page load and scroll reveals (only when motion is allowed and scripts run) */
@@ -1689,7 +1696,7 @@
             height: 60vmax;
             left: -10vmax;
             top: -20vmax;
-            background: radial-gradient(circle, rgba(242, 183, 5, 0.09) 0%, transparent 60%);
+            background: none;
             pointer-events: none;
         }
         .js-motion .hero::after {
@@ -1866,7 +1873,7 @@
             stroke-linejoin: round;
         }
         .lightbox-btn:hover {
-            background: rgba(242, 183, 5, 0.18);
+            background: rgba(241, 63, 34, 0.18);
             border-color: var(--orange);
         }
         .lightbox-btn:active { transform: scale(0.94); }
@@ -1890,7 +1897,7 @@
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            border: 1px solid rgba(242, 183, 5, 0.6);
+            border: 1px solid rgba(241, 63, 34, 0.6);
             background: #111111;
             color: var(--orange);
             display: flex;
@@ -1946,15 +1953,15 @@
             display: inline-block;
             background: #111111;
             color: var(--orange);
-            font-family: 'Barlow Condensed', 'Inter', sans-serif;
-            font-weight: 700;
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
             font-size: 1.25rem;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             padding: 6px 14px;
             border-radius: 10px;
             margin-bottom: 6px;
-            border: 1px solid rgba(242, 183, 5, 0.5);
+            border: 1px solid rgba(241, 63, 34, 0.5);
         }
 
         /* Hidden game slot */
@@ -2009,9 +2016,9 @@
             margin: 6px auto 16px;
         }
         .game-title {
-            font-family: 'Barlow Condensed', 'Inter', sans-serif;
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
             font-size: 1.9rem;
-            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.02em;
             line-height: 1;
@@ -2059,7 +2066,7 @@
             overflow: visible;
         }
         .area-wire {
-            stroke: rgba(242, 183, 5, 0.45);
+            stroke: rgba(241, 63, 34, 0.45);
             stroke-width: 1.2;
             stroke-dasharray: 1;
             stroke-dashoffset: 0;
@@ -2192,7 +2199,7 @@
     <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
         <div class="nav-inner">
             <a href="/" class="nav-brand" aria-label="Kilroy Electrical Contracting home">
-                <img src="images/kilroy-logo-contracting-black-360.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="360" height="206">
+                <img src="images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="360" height="206">
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#services">Services</a></li>
@@ -2257,7 +2264,7 @@
         <section id="services" class="section services" aria-labelledby="services-heading">
             <div class="section-header">
                 <div class="section-label">What We Do</div>
-                <h2 class="section-title" id="services-heading">Electrical Services</h2>
+                <h2 class="section-title" id="services-heading">Electrical <span class="accent">Services</span></h2>
                 <p class="section-subtitle">Repairs, panels, EV chargers, generators, rewiring, and remodel work.</p>
             </div>
             <div class="services-grid">
@@ -2298,7 +2305,7 @@
         <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-heading">
             <div class="section-header">
                 <div class="section-label">Our Work</div>
-                <h2 class="section-title" id="portfolio-heading">Recent Projects</h2>
+                <h2 class="section-title" id="portfolio-heading">Recent <span class="accent">Projects</span></h2>
                 <p class="section-subtitle">Real jobs, not stock photos.</p>
             </div>
             <div class="portfolio-grid">
@@ -2353,7 +2360,7 @@
         <section id="reviews" class="section reviews" aria-labelledby="reviews-heading">
             <div class="section-header">
                 <div class="section-label">Customer Reviews</div>
-                <h2 class="section-title" id="reviews-heading">Had Work Done? Leave a Review</h2>
+                <h2 class="section-title" id="reviews-heading">Had Work Done? Leave a <span class="accent">Review</span></h2>
                 <p class="section-subtitle">Reviews are on Google. I do not post made-up reviews here. If I did work for you, a review there helps.</p>
                 <div style="margin-top: 28px;">
                     <a class="btn-primary" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Review Us on Google</a>
@@ -2372,7 +2379,7 @@
                 <div class="about-content">
                     <img src="images/kilroy-guy-black-560.png" alt="" class="about-mark" width="560" height="167" aria-hidden="true">
                     <div class="section-label">About</div>
-                    <h2 id="about-heading">Owner-Operated in Walpole</h2>
+                    <h2 id="about-heading">Owner-Operated in <span class="accent">Walpole</span></h2>
                     <p>I'm Kyle Kilroy. I run Kilroy Electrical Contracting LLC. When you call this number, you are talking to me.</p>
                     <p>I would rather price the actual job than throw out a number that changes later. Send the details through the quote form, text photos if you have them, or call me and we will sort out what the job needs.</p>
                     <div class="about-highlights">
@@ -2401,7 +2408,7 @@
         <section id="faq" class="section faq" aria-labelledby="faq-heading">
             <div class="section-header">
                 <div class="section-label">Common Questions</div>
-                <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+                <h2 class="section-title" id="faq-heading">Frequently Asked <span class="accent">Questions</span></h2>
             </div>
             <div class="faq-list">
                 <div class="faq-item">
@@ -2456,7 +2463,7 @@
         <section id="contact" class="section contact" aria-labelledby="contact-heading">
             <div class="section-header">
                 <div class="section-label">Get In Touch</div>
-                <h2 class="section-title" id="contact-heading">Build a Quote Request</h2>
+                <h2 class="section-title" id="contact-heading">Build a <span class="accent">Quote</span> Request</h2>
                 <p class="section-subtitle">Start with the checklist, add details, or do both. I will review the details and price the actual scope.</p>
             </div>
             <div class="contact-inner">
@@ -2513,6 +2520,7 @@
                     <input type="hidden" name="story_branch" id="storyBranch" value="Add power or lighting">
                     <input type="hidden" name="selected_items" id="selectedItems" value="">
                     <input type="hidden" name="ai_quote_brief" id="aiQuoteBrief" value="">
+                    <div class="hp-field" aria-hidden="true"><label for="hpGotcha">Leave this empty</label><input type="text" name="_gotcha" id="hpGotcha" tabindex="-1" autocomplete="off"></div>
                     <div class="quote-step-title">1. Pick what you need</div>
                     <p class="detail-prompts">Tap one category or several. Open each one that fits, then check the items and quantities.</p>
                     <p class="category-status" id="categoryStatus">1 category open. Tap more if the job covers more than one thing.</p>
@@ -2596,12 +2604,16 @@
                     <p class="detail-prompts">Use this with the checklist, or by itself if the checklist does not fit. Tell me where the work is, what is there now, where the panel is, rough distance, whether walls are finished or open, and anything damaged, crowded, wet, or unusual.</p>
                     <div class="form-group">
                         <label for="message">Describe the job in as much detail as you can</label>
-                        <textarea id="message" name="message" rows="6" placeholder="Example: Kitchen outlets and recessed lights. Panel is in the basement about 30 feet away. Finished walls, attic access above. I do not want a new panel unless it is needed."></textarea>
+                        <textarea id="message" name="message" rows="6" maxlength="4000" placeholder="Example: Kitchen outlets and recessed lights. Panel is in the basement about 30 feet away. Finished walls, attic access above. I do not want a new panel unless it is needed."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="streetAddress">Street address <span class="optional">(optional)</span></label>
+                        <input type="text" id="streetAddress" name="street_address" maxlength="120" autocomplete="street-address" placeholder="Street address of the job">
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="town">Town</label>
-                            <input type="text" id="town" name="town" placeholder="Town where work is located" required>
+                            <input type="text" id="town" name="town" maxlength="80" autocomplete="address-level2" placeholder="Town where work is located" required>
                         </div>
                         <div class="form-group">
                             <label for="propertyType">Property type</label>
@@ -2642,6 +2654,7 @@
                         <select id="heardAbout" name="heard_about">
                             <option value="">Select one...</option>
                             <option>Yard sign</option>
+                            <option>Door hanger</option>
                             <option>Google search</option>
                             <option>Google Maps or Google profile</option>
                             <option>Friend, neighbor, or family</option>
@@ -2653,16 +2666,16 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                            <input type="text" id="name" name="name" maxlength="100" autocomplete="name" placeholder="Your name" required>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone</label>
-                            <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+                            <input type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel" placeholder="Your phone number" required>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="Your email address">
+                        <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="Your email address">
                     </div>
                     <div class="form-group">
                         <label>Photos</label>
@@ -2687,6 +2700,49 @@
 
 
     <script>
+        // Lead source: remembers a QR or link tag (?src=, utm_*) so it rides along with the quote request.
+        // First tag wins for 30 days. Stored only in this browser; it is sent only if the visitor submits the form.
+        const leadSource = (function () {
+            const KEY = 'ke_lead_source';
+            const KEYS = ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+            const MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+            const clean = v => String(v || '').replace(/[^A-Za-z0-9_.\-]/g, '').slice(0, 64);
+            function read() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || 'null');
+                    if (saved && saved.t && Date.now() - saved.t < MAX_AGE) return saved;
+                } catch (e) {}
+                return null;
+            }
+            function write(data) {
+                const json = JSON.stringify(data);
+                try { localStorage.setItem(KEY, json); } catch (e) {}
+                try { sessionStorage.setItem(KEY, json); } catch (e) {}
+            }
+            let data = read();
+            let params;
+            try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
+            const found = {};
+            if (params) KEYS.forEach(k => { const v = clean(params.get(k)); if (v) found[k] = v; });
+            if (Object.keys(found).length) {
+                let refHost = '';
+                try { const r = document.referrer ? new URL(document.referrer).hostname : ''; if (r && r !== location.hostname) refHost = clean(r); } catch (e) {}
+                if (!data) {
+                    data = Object.assign({ t: Date.now(), landing: String(location.pathname + location.hash).replace(/[^A-Za-z0-9_.\/#\-]/g, '').slice(0, 64) || '/', ref: refHost }, found);
+                } else if ((found.src || found.utm_source) && (found.src || found.utm_source) !== (data.src || data.utm_source)) {
+                    data.latest = found.src || found.utm_source;
+                }
+                write(data);
+                // Tidy the address bar so a shared link does not carry the tag
+                try {
+                    KEYS.forEach(k => params.delete(k));
+                    const q = params.toString();
+                    history.replaceState(history.state, '', location.pathname + (q ? '?' + q : '') + location.hash);
+                } catch (e) {}
+            }
+            return data;
+        })();
+
         // Year
         document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -2823,6 +2879,7 @@
                     categories.length ? `Categories: ${categories.join('; ')}` : '',
                     items.length ? `Checklist items: ${items.join('; ')}` : '',
                     hasDescription ? `Job description: ${fieldValue('message')}` : '',
+                    fieldValue('streetAddress') ? `Street address: ${fieldValue('streetAddress')}` : '',
                     fieldValue('town') ? `Town: ${fieldValue('town')}` : '',
                     fieldValue('propertyType') ? `Property type: ${fieldValue('propertyType')}` : '',
                     fieldValue('access') ? `Access: ${fieldValue('access')}` : '',
@@ -2830,7 +2887,8 @@
                     fieldValue('heardAbout') ? `Heard about us: ${fieldValue('heardAbout')}` : '',
                     'Pricing note: Use the submitted details only. Flag anything missing, permit or inspection needs, material assumptions, and anything that needs a site visit before a firm quote.'
                 ].filter(Boolean);
-                briefInput.value = lines.join('\n');
+                const tag = leadSource && (leadSource.src || leadSource.utm_source);
+                briefInput.value = lines.join('\n') + (tag ? `\nLead source tag: ${tag}` : '');
                 summary.textContent = lines.length > 1 ? lines.slice(0, -1).join('\n') : 'Your request will show here as you fill it out.';
             }
 
@@ -2848,6 +2906,35 @@
             quoteForm.addEventListener('input', updateQuoteBrief);
             quoteForm.addEventListener('change', updateQuoteBrief);
             quoteForm.addEventListener('submit', updateQuoteBrief);
+
+            // Carry the lead source tag into the request and the email subject
+            if (leadSource) {
+                const fields = {
+                    lead_source: leadSource.src || leadSource.utm_source || '',
+                    utm_source: leadSource.utm_source || '',
+                    utm_medium: leadSource.utm_medium || '',
+                    utm_campaign: leadSource.utm_campaign || '',
+                    utm_content: leadSource.utm_content || '',
+                    utm_term: leadSource.utm_term || '',
+                    lead_source_latest: leadSource.latest || '',
+                    landing_page: leadSource.landing || '',
+                    referrer: leadSource.ref || '',
+                    first_visit: leadSource.t ? new Date(leadSource.t).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : ''
+                };
+                Object.keys(fields).forEach(name => {
+                    if (!fields[name]) return;
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = name;
+                    input.value = fields[name];
+                    quoteForm.appendChild(input);
+                });
+                const subjectInput = quoteForm.querySelector('input[name="_subject"]');
+                if (subjectInput && fields.lead_source) subjectInput.value += ` (src: ${fields.lead_source})`;
+                const heard = document.getElementById('heardAbout');
+                if (heard && !heard.value && /^(dh-|doorhanger$|door-hanger$)/i.test(fields.lead_source)) heard.value = 'Door hanger';
+                updateQuoteBrief();
+            }
             updateQuoteBrief();
         }
 
@@ -3183,7 +3270,7 @@
             });
         }
         // ===== Easter eggs =====
-        console.log('%cKilroy was here.', 'font-size:16px;font-weight:bold;color:#f2b705');
+        console.log('%cKilroy was here.', 'font-size:16px;font-weight:bold;color:#F13F22');
         console.log('Try tapping the logo at the bottom of the page five times.');
 
         // 1. Kilroy peeks over the bottom of the screen (tap the big hero logo 4 times, or the old up-up-down-down code)
