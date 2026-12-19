@@ -1949,12 +1949,12 @@
                 box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
                 transform: translateY(110%);
                 visibility: hidden;
-                transition: transform 0.3s ease, visibility 0s linear 0.3s;
+                transition: transform 0.22s ease-out, visibility 0s linear 0.22s;
             }
             .action-bar.show {
                 transform: none;
                 visibility: visible;
-                transition: transform 0.3s ease, visibility 0s;
+                transition: transform 0.22s ease-out, visibility 0s;
             }
             .action-bar a {
                 display: flex;
@@ -3382,15 +3382,25 @@
             actionBar.querySelectorAll('a').forEach((a) => { a.tabIndex = on ? 0 : -1; });
             document.body.classList.toggle('action-bar-on', on);
         }
-        if (heroActions && 'IntersectionObserver' in window) {
-            new IntersectionObserver((entries) => {
-                const e = entries[0];
-                heroActionsGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+        // The hero buttons count as gone once they slide under the sticky header,
+        // measured on every scroll frame so the bar appears with no pause
+        const stickyNav = document.getElementById('nav');
+        let barTicking = false;
+        function checkHeroActions() {
+            barTicking = false;
+            if (!heroActions) return;
+            const navBottom = stickyNav ? stickyNav.getBoundingClientRect().bottom : 0;
+            const gone = heroActions.getBoundingClientRect().bottom <= Math.max(navBottom, 0) + 4;
+            if (gone !== heroActionsGone) {
+                heroActionsGone = gone;
                 updateActionBar();
-            }).observe(heroActions);
-        } else {
-            heroActionsGone = true;
+            }
         }
+        window.addEventListener('scroll', () => {
+            if (!barTicking) { barTicking = true; requestAnimationFrame(checkHeroActions); }
+        }, { passive: true });
+        window.addEventListener('resize', checkHeroActions, { passive: true });
+        checkHeroActions();
         if (contactSection && 'IntersectionObserver' in window) {
             new IntersectionObserver((entries) => {
                 contactInView = entries[0].isIntersecting;
