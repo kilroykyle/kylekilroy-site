@@ -2172,9 +2172,6 @@
             font-weight: 800;
         }
 
-        /* Real reviews (hidden until there are some) */
-        #reviewList { margin-top: 40px; }
-        .review-card .review-date { font-size: 0.8125rem; color: var(--text-muted); }
 
         /* Before and after slider (hidden until there are real photo pairs) */
         .ba-list {
@@ -2360,6 +2357,70 @@
             .owner-text { font-size: 0.95rem; }
         }
         @media print { .owner-strip { background: white; } }
+        /* v1.8: short line under the hero headline */
+        .hero-tagline { margin: 14px 0 0; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 700; color: #ffffff; line-height: 1.35; }
+        .hero-tagline + .hero-subtitle { margin-top: 12px; }
+
+        /* v1.8: Google reviews box */
+        .rv-summary {
+            max-width: 760px;
+            margin: 8px auto 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+        .rv-score { display: flex; align-items: center; gap: 14px; }
+        .rv-score-num {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.25rem;
+            line-height: 1;
+            color: #111111;
+        }
+        .rv-score-stars { color: var(--orange); font-size: 1.625rem; letter-spacing: 3px; }
+        .rv-score-text { color: var(--text-secondary); font-size: 0.9375rem; margin: 0; }
+        .rv-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 8px; }
+        .rv-write { color: var(--orange-dark, #D23A1E); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        #reviewList {
+            margin-top: 40px;
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 1000px;
+        }
+        #reviewList .review-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--mist, #F2F2F0);
+            border-color: transparent;
+            color: inherit;
+            text-decoration: none;
+        }
+        #reviewList .review-text {
+            font-style: normal;
+            color: #222222;
+            font-size: 1rem;
+            flex: 1;
+        }
+        #reviewList .review-avatar { background: #111111; }
+        .review-card .review-date { font-size: 0.8125rem; color: var(--text-muted); }
+        .review-more { margin-top: 14px; font-size: 0.8125rem; font-weight: 700; color: var(--orange-dark, #D23A1E); }
+        .rv-source { text-align: center; margin: 22px 0 0; font-size: 0.8125rem; color: var(--text-muted); }
+        @media (max-width: 768px) {
+            #reviewList {
+                display: flex;
+                grid-template-columns: none;
+                gap: 14px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                margin-left: -20px;
+                margin-right: -20px;
+                padding: 4px 20px 12px;
+                scrollbar-width: none;
+            }
+            #reviewList::-webkit-scrollbar { display: none; }
+            #reviewList .review-card { flex: 0 0 86%; scroll-snap-align: center; padding: 24px; }
+            .rv-score-num { font-size: 2.75rem; }
+        }
     </style>
     <script>
         // Turn on entrance animations only when scripts run and the visitor allows motion
@@ -2415,6 +2476,7 @@
                         Licensed Electrician &middot; Walpole, MA
                     </div>
                     <h1>Bringing your <span class="accent">projects</span> to life.</h1>
+                    <p class="hero-tagline">That fix you keep putting off? Consider it handled.</p>
                     <p class="hero-subtitle">From one new outlet to a full remodel, residential and small commercial electrical work around Walpole and Norfolk County. Tell me what you have in mind.</p>
                     <div class="hero-actions">
                         <a href="tel:7814924278" class="btn-primary">Call or Text</a>
@@ -2550,14 +2612,28 @@
         <section id="reviews" class="section reviews" aria-labelledby="reviews-heading">
             <div class="section-header">
                 <div class="section-label">Customer Reviews</div>
-                <h2 class="section-title" id="reviews-heading">Had Work Done? Leave a <span class="accent">Review</span></h2>
-                <p class="section-subtitle">Reviews are on Google. I do not post made-up reviews here. If I did work for you, a review there helps.</p>
-                <div style="margin-top: 28px;">
-                    <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Review Us on Google</a>
+                <h2 class="section-title" id="reviews-heading">What Customers <span class="accent">Say</span></h2>
+                <p class="section-subtitle">Real reviews from Google, word for word.</p>
+            </div>
+            <div class="rv-summary" id="reviewSummary" hidden>
+                <div class="rv-score">
+                    <span class="rv-score-num" id="reviewScore">5.0</span>
+                    <span class="rv-score-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="rv-score-text"><span id="reviewScoreText">5.0 out of 5</span> from <span id="reviewCount">5</span> Google reviews</p>
+                <div class="rv-actions">
+                    <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Read them on Google</a>
+                    <a class="rv-write" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Had work done? Leave one</a>
                 </div>
             </div>
-            <!-- Real Google reviews render here from SITE_REVIEWS in the script below. Hidden while the list is empty. -->
+            <!-- Real Google reviews render here from SITE_REVIEWS in the script below (or from /api/reviews when it is switched on). -->
             <div class="reviews-grid" id="reviewList" hidden></div>
+            <p class="rv-source" id="reviewSource" hidden>Reviews from Google</p>
+            <noscript>
+                <div class="section-header" style="margin-top: 28px;">
+                    <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Read our reviews on Google</a>
+                </div>
+            </noscript>
         </section>
 
         <!-- About -->
@@ -3614,36 +3690,93 @@
             });
         })();
         // ===== Round 3: real reviews and before/after pairs =====
-        // Add only real Google reviews, copied word for word, with the reviewer's name as Google shows it.
-        // Example: { name: 'First L.', stars: 5, date: 'December 2026', text: 'Exact review text.' }
-        const SITE_REVIEWS = [];
+        // Real Google reviews, copied word for word from the Google Business Profile (Dec 20, 2026).
+        // job: short label shown under each review. name: the reviewer's name as Google shows it,
+        // used only when SHOW_REVIEW_NAMES is true.
+        const REVIEW_SUMMARY = { rating: 5.0, count: 5 };
+        const SHOW_REVIEW_NAMES = false;
+        const SITE_REVIEWS = [
+            { name: 'Ryan Moore', job: 'Older home updates', stars: 5, date: 'December 2026', text: "Kyle did a range of electrical work on my older home and I couldn't be happier. He installed new outlets, switches, indoor and outdoor light fixtures, a bathroom fan, and a TV mount, and everything was done cleanly and up to code. He also diagnosed issues that older houses tend to hide. Highly recommend." },
+            { name: 'Christopher Jacob', job: 'Ceiling fan install', stars: 5, date: 'December 2026', text: 'Answered phone right away so I didn\u2019t have to leave a message. Came to look at the job the next day and gave me a good quote for a ceiling fan installation at the same time. Very flexible. Was able to come on the weekend so I didn\u2019t have to miss work. Will definitely call again next time I need electrical work done' },
+            { name: 'Dee & Erik Nolan', job: 'Outdoor outlet', stars: 5, date: 'December 2026', text: 'We needed an outdoor outlet replaced. Kyle was able to give our quote and replace it in under an hour which was great since we could start plugging in our EV and getting our Christmas decorations up that same day.' },
+            { name: 'Susan Kelley', job: 'Smoke and CO detectors', stars: 5, date: 'December 2026', text: 'Highly recommend Kyle! He came in one day and changed and installed new carbon monoxide and smoke detectors. He\u2019s quick and efficient.' }
+        ];
         // Add only real before and after photo pairs of the same spot from Kyle's own jobs.
         // Example: { title: 'Panel swap', before: 'images/ba-panel-before.jpg', after: 'images/ba-panel-after.jpg', alt: 'Old panel and new panel in a Walpole basement' }
         const SITE_BEFORE_AFTER = [];
 
         (function () {
             const list = document.getElementById('reviewList');
-            if (!list || !SITE_REVIEWS.length) return;
-            SITE_REVIEWS.forEach(r => {
-                const card = document.createElement('div');
-                card.className = 'review-card';
-                const stars = document.createElement('div');
-                stars.className = 'review-stars';
-                stars.setAttribute('aria-label', r.stars + ' out of 5 stars');
-                stars.textContent = '\u2605'.repeat(r.stars);
-                const text = document.createElement('p');
-                text.className = 'review-text';
-                text.textContent = '"' + r.text + '"';
-                const author = document.createElement('div');
-                author.className = 'review-author';
-                author.innerHTML = '<div class="review-avatar"></div><div><div class="review-name"></div><div class="review-date"></div></div>';
-                author.querySelector('.review-avatar').textContent = r.name.charAt(0).toUpperCase();
-                author.querySelector('.review-name').textContent = r.name;
-                author.querySelector('.review-date').textContent = (r.date || '') + ' on Google';
-                card.append(stars, text, author);
-                list.appendChild(card);
-            });
-            list.hidden = false;
+            const summary = document.getElementById('reviewSummary');
+            const source = document.getElementById('reviewSource');
+            const section = document.getElementById('reviews');
+            if (!list || !summary) return;
+            const PROFILE = 'https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5';
+            const safeLink = (u) => (typeof u === 'string' && /^https:\/\/(www\.)?google\.com\/maps\//.test(u)) ? u : PROFILE;
+
+            function render(reviews, info, showNames) {
+                list.textContent = '';
+                reviews.forEach(r => {
+                    const n = Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5)));
+                    const card = document.createElement('a');
+                    card.className = 'review-card';
+                    card.href = safeLink(r.link);
+                    card.target = '_blank';
+                    card.rel = 'noopener';
+                    const stars = document.createElement('div');
+                    stars.className = 'review-stars';
+                    stars.setAttribute('role', 'img');
+                    stars.setAttribute('aria-label', n + ' out of 5 stars');
+                    stars.textContent = '\u2605'.repeat(n);
+                    const text = document.createElement('p');
+                    text.className = 'review-text';
+                    text.textContent = '\u201C' + String(r.text || '').trim() + '\u201D';
+                    const author = document.createElement('div');
+                    author.className = 'review-author';
+                    author.innerHTML = '<div class="review-avatar" aria-hidden="true"></div><div><div class="review-name"></div><div class="review-date"></div></div>';
+                    const label = showNames ? (r.name || 'Google reviewer') : (r.job || 'Google review');
+                    const avatar = author.querySelector('.review-avatar');
+                    if (showNames) avatar.textContent = label.charAt(0).toUpperCase(); else avatar.remove();
+                    author.querySelector('.review-name').textContent = label;
+                    author.querySelector('.review-date').textContent = (r.date ? r.date + ' \u00B7 ' : '') + 'Google review';
+                    card.append(stars, text, author);
+                    list.appendChild(card);
+                });
+                const rating = Number(info.rating) || 5;
+                document.getElementById('reviewScore').textContent = rating.toFixed(1);
+                document.getElementById('reviewScoreText').textContent = rating.toFixed(1) + ' out of 5';
+                document.getElementById('reviewCount').textContent = String(info.count || reviews.length);
+                summary.hidden = false;
+                list.hidden = !reviews.length;
+                if (source) source.hidden = !reviews.length;
+            }
+
+            render(SITE_REVIEWS, REVIEW_SUMMARY, SHOW_REVIEW_NAMES);
+
+            // Live mode: /api/reviews asks Google for the newest reviews. It only answers once the
+            // Google key is set up in Cloudflare, and Google's rules then require reviewer names,
+            // so it is only used when SHOW_REVIEW_NAMES is true. Otherwise the list above stays.
+            if (!SHOW_REVIEW_NAMES || !section || !('fetch' in window)) return;
+            let asked = false;
+            const ask = () => {
+                if (asked) return;
+                asked = true;
+                fetch('/api/reviews', { headers: { Accept: 'application/json' } })
+                    .then(res => res.ok ? res.json() : null)
+                    .then(data => {
+                        if (!data || !Array.isArray(data.reviews) || !data.reviews.length) return;
+                        render(data.reviews.slice(0, 6), data, true);
+                    })
+                    .catch(() => {});
+            };
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(entries => {
+                    if (entries.some(e => e.isIntersecting)) { io.disconnect(); ask(); }
+                }, { rootMargin: '400px 0px' });
+                io.observe(section);
+            } else {
+                ask();
+            }
         })();
 
         (function () {
