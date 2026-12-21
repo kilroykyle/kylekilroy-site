@@ -2988,7 +2988,7 @@
         <p>&copy; <span id="year">2026</span> Kilroy Electrical Contracting LLC. Licensed Electrician, Walpole, MA.</p>
         <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
         <!-- License line required by 237 CMR 18.01(2). Written as on the Registered Master Electrician card (Robert F Kilroy, 16488 A, expires 07/31/2028), checked Dec 19, 2026. -->
-        <p>MA Master Electrician License 16488 A</p>
+        <p class="footer-license">MA Master Electrician License 16488 A</p>
         <p class="footer-extra"><a href="https://stormcrew.kilroyelectrical.com/" target="_blank" rel="noopener">Storm Crew</a></p>
     </footer>
 
@@ -3708,6 +3708,7 @@
                 if (e.origin === window.location.origin && e.data && e.data.type === 'kilroy-game-close') closeGame();
             });
             tapCounter(document.querySelector('.footer-logo'), 5, openGame);
+            tapCounter(document.querySelector('.footer-license'), 5, () => { window.location.href = '/p/'; });
             let typed = '';
             document.addEventListener('keydown', (e) => {
                 const t = e.target;
