@@ -17,7 +17,18 @@ export function canonicalRedirect(urlString) {
 }
 
 export async function onRequest(context) {
-  const target = canonicalRedirect(context.request.url);
+  // Fail open: if any Function code (this file or /api/*) throws, Cloudflare serves
+  // the normal static file for the address instead of an "Error 1101" page.
+  // The error is still written to the Functions logs. This does not cover platform
+  // errors or CPU/memory limits, which happen outside this code.
+  context.passThroughOnException();
+
+  let target = null;
+  try {
+    target = canonicalRedirect(context.request.url);
+  } catch (err) {
+    console.error('canonical redirect check failed:', err && err.message);
+  }
   if (target) {
     return new Response(null, {
       status: 301,

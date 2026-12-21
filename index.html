@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
     <title>Kilroy Electrical | Licensed Electrician in Walpole, MA | 781-492-4278</title>
     <meta name="description" content="Kilroy Electrical Contracting LLC in Walpole, MA. Panel work, EV chargers, repairs, rewiring, generators, and remodel wiring. Call or text 781-492-4278.">
     <meta name="keywords" content="electrician Walpole MA, licensed electrician, electrical contractor Norfolk County, emergency electrician, panel upgrade, EV charger installation, electrician near me">
@@ -1468,6 +1469,7 @@
             .nav-links.open li:nth-child(4) { transition-delay: 0.09s; }
             .nav-links.open li:nth-child(5) { transition-delay: 0.12s; }
             .nav-links.open li:nth-child(6) { transition-delay: 0.15s; }
+            .nav-links.open li:nth-child(7) { transition-delay: 0.18s; }
         }
 
         /* FAQ: answer text fades in as it opens */
@@ -2421,6 +2423,27 @@
             #reviewList .review-card { flex: 0 0 86%; scroll-snap-align: center; padding: 24px; }
             .rv-score-num { font-size: 2.75rem; }
         }
+
+        /* Small labeled footer link to the Storm Crew game demo. */
+        .footer p.footer-extra { margin-top: 14px; font-size: 0.8125rem; }
+        .footer-extra a { display: inline-block; padding: 6px 8px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 3px; }
+        .footer-extra a:hover, .footer-extra a:focus-visible { color: var(--orange); text-decoration-color: currentColor; }
+
+        /* Micro-interactions (Dec 21): arrow relay on CTA arrows, drawn underline on text links, card lift. Motion only for mouse users who allow it. */
+        .arrow-relay { position: relative; display: inline-block; width: 1em; height: 1em; overflow: hidden; flex-shrink: 0; }
+        .arrow-relay svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
+        .arrow-relay svg + svg { transform: translateX(-140%); }
+        @media (hover: hover) {
+            a:hover > .arrow-relay svg:first-child, a:focus-visible > .arrow-relay svg:first-child { transform: translateX(140%); }
+            a:hover > .arrow-relay svg + svg, a:focus-visible > .arrow-relay svg + svg { transform: translateX(0); }
+        }
+        .footer-extra a, .contact-method a { text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1.5px; transition: color var(--transition), background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        .footer-extra a { background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)), linear-gradient(currentColor, currentColor); background-position: 8px calc(100% - 4px), 8px calc(100% - 4px); background-size: calc(100% - 16px) 1px, 0 1.5px; }
+        .footer-extra a:hover, .footer-extra a:focus-visible { background-size: calc(100% - 16px) 1px, calc(100% - 16px) 1.5px; }
+        .contact-method a:hover, .contact-method a:focus-visible { background-size: 100% 1.5px; }
+        @media (prefers-reduced-motion: reduce) {
+            .arrow-relay svg, .footer-extra a, .contact-method a { transition: none; }
+        }
     </style>
     <script>
         // Turn on entrance animations only when scripts run and the visitor allows motion
@@ -2448,6 +2471,7 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="#portfolio">Work</a></li>
                 <li><a href="#reviews">Reviews</a></li>
+                <li><a href="/partners/">Partners</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact">Quote</a></li>
@@ -2480,7 +2504,7 @@
                     <p class="hero-subtitle">From one new outlet to a full remodel, residential and small commercial electrical work around Walpole and Norfolk County. Tell me what you have in mind.</p>
                     <div class="hero-actions">
                         <a href="tel:7814924278" class="btn-primary">Call or Text</a>
-                        <a href="#contact" class="btn-secondary">Start Your Project</a>
+                        <a href="#contact" class="btn-secondary">Start Your Project<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -2622,7 +2646,7 @@
                 </div>
                 <p class="rv-score-text"><span id="reviewScoreText">5.0 out of 5</span> from <span id="reviewCount">5</span> Google reviews</p>
                 <div class="rv-actions">
-                    <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Read them on Google</a>
+                    <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Read them on Google<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                     <a class="rv-write" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Had work done? Leave one</a>
                 </div>
             </div>
@@ -2962,6 +2986,7 @@
         <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
         <!-- License line required by 237 CMR 18.01(2). Written as on the Registered Master Electrician card (Robert F Kilroy, 16488 A, expires 07/31/2028), checked Dec 19, 2026. -->
         <p>MA Master Electrician License 16488 A</p>
+        <p class="footer-extra"><a href="https://stormcrew.kilroyelectrical.com/" target="_blank" rel="noopener">Storm Crew</a></p>
     </footer>
 
 

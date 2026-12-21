@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Trusted Partners | Kilroy Electrical | Walpole, MA</title>
+    <meta name="description" content="Local companies Kilroy Electrical likes to work with around Walpole and Norfolk County.">
+    <link rel="canonical" href="https://kilroyelectrical.com/partners/">
+    <link rel="icon" type="image/png" href="/images/kilroy-favicon.png">
+    <link rel="apple-touch-icon" href="/images/kilroy-favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #F13F22;
+            --orange-dark: #D23A1E;
+            --orange-darker: #B3311A;
+            --black: #111111;
+            --mist: #F2F2F0;
+            --border: #DEDEDA;
+            --text-secondary: #5C5C5C;
+            --radius-lg: 16px;
+            --max-width: 1200px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            color: var(--black);
+            background: #ffffff;
+            line-height: 1.6;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+        .skip-link { position: absolute; left: -9999px; }
+        .skip-link:focus { left: 12px; top: 12px; background: #fff; color: #111; padding: 8px 12px; z-index: 2000; }
+
+        .emergency-bar {
+            background: var(--black);
+            border-bottom: 3px solid var(--orange);
+            color: #fff;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(17, 17, 17, 0.97);
+            border-bottom: 1px solid #2a2a2a;
+            z-index: 1000;
+        }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-logo { height: 52px; width: auto; display: block; }
+        .nav-right { display: flex; align-items: center; gap: 22px; }
+        .nav-home { color: rgba(255,255,255,0.8); text-decoration: none; font-weight: 500; font-size: 0.9375rem; }
+        .nav-home:hover { color: #fff; }
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            background: var(--orange-dark);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+        }
+        .nav-cta:hover { background: var(--orange-darker); }
+
+        .page-head {
+            background: var(--black);
+            color: #fff;
+            text-align: center;
+            padding: 72px 24px 64px;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.72);
+            margin-bottom: 14px;
+        }
+        .section-label::before, .section-label::after { content: ''; width: 28px; height: 2px; background: currentColor; opacity: 0.6; }
+        h1 {
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            line-height: 1.05;
+            letter-spacing: 0.01em;
+        }
+        .page-head p {
+            max-width: 620px;
+            margin: 18px auto 0;
+            color: rgba(255,255,255,0.75);
+            font-size: 1.0625rem;
+        }
+
+        .partners {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 64px 24px 80px;
+            display: grid;
+            gap: 20px;
+        }
+        .partner {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px 24px;
+            align-items: start;
+            padding: 30px 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            border-left: 4px solid var(--orange);
+        }
+        .partner-trade {
+            font-size: 0.8125rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange-dark);
+        }
+        .partner h2 {
+            font-family: 'Anton', 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 1.75rem;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            margin-top: 4px;
+        }
+        .partner-desc { grid-column: 1 / -1; color: var(--text-secondary); font-size: 1rem; max-width: 720px; }
+        .partner-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9375rem; color: #333; }
+        .partner-meta strong { font-weight: 600; color: var(--black); }
+        .partner-link {
+            grid-row: 1 / span 2;
+            grid-column: 2;
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            color: var(--black);
+            border: 2px solid var(--black);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .partner-link:hover { background: var(--black); color: #fff; }
+        .partner.is-pending { border-left-color: var(--border); background: var(--mist); }
+        .partner.is-pending h2 { color: #6b6b6b; }
+
+        .note {
+            max-width: 1000px;
+            margin: -40px auto 72px;
+            padding: 0 24px;
+            color: var(--text-secondary);
+            font-size: 0.9375rem;
+            text-align: center;
+        }
+        .note a { color: var(--orange-dark); font-weight: 700; white-space: nowrap; }
+
+        .footer {
+            background: var(--black);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 40px 24px;
+            text-align: center;
+            color: rgba(255,255,255,0.62);
+            font-size: 0.875rem;
+        }
+        .footer p + p { margin-top: 8px; }
+        .footer-logo { height: 76px; width: auto; margin: 0 auto 18px; display: block; }
+
+        @media (max-width: 640px) {
+            .nav-inner { height: 64px; padding: 0 16px; }
+            .nav-logo { height: 44px; }
+            .nav-home { display: none; }
+            .page-head { padding: 52px 20px 48px; }
+            .partners { padding: 40px 16px 64px; gap: 16px; }
+            .partner { grid-template-columns: 1fr; padding: 24px 22px; }
+            .partner-link { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
+        }
+        /* Micro-interactions (Dec 21): arrow relay, card lift, drawn underline. Mouse users only; off for reduced motion. */
+        .partner-link { gap: 8px; transition: background 0.25s ease, color 0.25s ease; }
+        .arrow-relay { position: relative; display: inline-block; width: 1em; height: 1em; overflow: hidden; flex-shrink: 0; }
+        .arrow-relay svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
+        .arrow-relay svg + svg { transform: translateX(-140%); }
+        .partner { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease; }
+        .note a { text-decoration: none; background-image: linear-gradient(rgba(210, 58, 30, 0.3), rgba(210, 58, 30, 0.3)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 1px, 0 2px; transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1); }
+        @media (hover: hover) {
+            a:hover > .arrow-relay svg:first-child, a:focus-visible > .arrow-relay svg:first-child { transform: translateX(140%); }
+            a:hover > .arrow-relay svg + svg, a:focus-visible > .arrow-relay svg + svg { transform: translateX(0); }
+            .partner:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08); }
+            .note a:hover, .note a:focus-visible { background-size: 100% 1px, 100% 2px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .arrow-relay svg, .partner, .note a { transition: none; }
+            .partner:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="emergency-bar">
+        Electrical problem? <a href="tel:7814924278">Call or text 781-492-4278</a>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a href="/" aria-label="Kilroy Electrical Contracting home">
+                <img src="/images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="nav-logo" width="360" height="206">
+            </a>
+            <div class="nav-right">
+                <a href="/" class="nav-home">Back to home</a>
+                <a href="tel:7814924278" class="nav-cta">781-492-4278</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <header class="page-head">
+            <div class="section-label">Who I Work With</div>
+            <h1>Trusted Partners</h1>
+            <p>Local companies I like to work with. When a project needs more than an electrician, these are the people I would call.</p>
+        </header>
+
+        <section class="partners" aria-label="Trusted partners">
+            <!-- Details checked Dec 20, 2026 against public sources (company site, FMCSA record, MA mover tariff, Charles River Chamber listing). Owner OK'd the listing Dec 20, 2026 (per Kyle). Add new partners only with the owner's OK. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Moving and Storage</div>
+                    <h2>Limitless Moving &amp; Storage</h2>
+                </div>
+                <a class="partner-link" href="https://limitlessmoving.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Local moves, packing and unpacking, furniture assembly, storage, junk removal and donation pickup, for homes and offices. Formerly Boston Small Moves.</p>
+                <div class="partner-meta">
+                    <span><strong>Based in:</strong> Walpole, MA</span>
+                    <span><strong>Serves:</strong> Greater Boston</span>
+                </div>
+            </article>
+
+            <!-- Details checked Dec 20, 2026 against public sources (BBB profile, state corporate filings, building permit records). Owner OK'd the listing Dec 20, 2026 (per Kyle). No website found, so no link. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Remodeling</div>
+                    <h2>Helm Home Improvement</h2>
+                </div>
+                <p class="partner-desc">Kitchen and bathroom remodels, additions, replacement windows and doors, siding and flooring.</p>
+                <div class="partner-meta">
+                    <span><strong>Based in:</strong> Walpole, MA</span>
+                    <span><strong>In business since:</strong> 2008</span>
+                </div>
+            </article>
+        </section>
+
+        <p class="note">Need electrical work? <a href="/#contact">Start your project</a> or call or text <a href="tel:7814924278">781-492-4278</a>.</p>
+    </main>
+
+    <footer class="footer">
+        <img src="/images/kilroy-logo-contracting-white-360.png" alt="Kilroy Electrical Contracting" class="footer-logo" width="360" height="206">
+        <p>&copy; 2026 Kilroy Electrical Contracting LLC. Licensed Electrician, Walpole, MA.</p>
+        <p>Licensed &amp; Insured &bull; Owner-Operated &bull; Walpole, MA</p>
+        <p>MA Master Electrician License 16488 A</p>
+    </footer>
+</body>
+</html>
