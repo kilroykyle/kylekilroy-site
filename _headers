@@ -7,7 +7,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-AUzgWXP5GyW0Zl6YP+KInm/JNEDfCaiSt0IFUsXtqb4=' 'sha256-w7RN9bncyanT4Xm7kcbouRDVYTgAsBPmcRSzT9NYP/o=' https://static.cloudflareinsights.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; script-src 'self' 'sha256-AUzgWXP5GyW0Zl6YP+KInm/JNEDfCaiSt0IFUsXtqb4=' 'sha256-eYjSbqoiZXgTIdBDwy5XNjd6yjYhJfbOFR2sRyfvs1c=' https://static.cloudflareinsights.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; form-action 'self' https://formspree.io; frame-src 'self'; frame-ancestors 'none'
 
 # The hidden game runs in a frame on the home page, so it gets its own policy.
 /games/*

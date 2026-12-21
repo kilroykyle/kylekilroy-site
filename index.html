@@ -3719,15 +3719,15 @@
         })();
         // ===== Round 3: real reviews and before/after pairs =====
         // Real Google reviews, copied word for word from the Google Business Profile (Dec 20, 2026).
-        // job: short label shown under each review. name: the reviewer's name as Google shows it,
-        // used only when SHOW_REVIEW_NAMES is true.
+        // job: short label shown under each review. name: left blank on purpose (no customer names on the site);
+        // only used if SHOW_REVIEW_NAMES is turned on, which falls back to 'Google reviewer'.
         const REVIEW_SUMMARY = { rating: 5.0, count: 6 }; // Google count checked Dec 21, 2026
         const SHOW_REVIEW_NAMES = false;
         const SITE_REVIEWS = [
-            { name: 'Ryan Moore', job: 'Older home updates', stars: 5, date: 'December 2026', text: "Kyle did a range of electrical work on my older home and I couldn't be happier. He installed new outlets, switches, indoor and outdoor light fixtures, a bathroom fan, and a TV mount, and everything was done cleanly and up to code. He also diagnosed issues that older houses tend to hide. Highly recommend." },
-            { name: 'Christopher Jacob', job: 'Ceiling fan install', stars: 5, date: 'December 2026', text: 'Answered phone right away so I didn\u2019t have to leave a message. Came to look at the job the next day and gave me a good quote for a ceiling fan installation at the same time. Very flexible. Was able to come on the weekend so I didn\u2019t have to miss work. Will definitely call again next time I need electrical work done' },
-            { name: 'Dee & Erik Nolan', job: 'Outdoor outlet', stars: 5, date: 'December 2026', text: 'We needed an outdoor outlet replaced. Kyle was able to give our quote and replace it in under an hour which was great since we could start plugging in our EV and getting our Christmas decorations up that same day.' },
-            { name: 'Susan Kelley', job: 'Smoke and CO detectors', stars: 5, date: 'December 2026', text: 'Highly recommend Kyle! He came in one day and changed and installed new carbon monoxide and smoke detectors. He\u2019s quick and efficient.' }
+            { name: '', job: 'Older home updates', stars: 5, date: 'December 2026', text: "Kyle did a range of electrical work on my older home and I couldn't be happier. He installed new outlets, switches, indoor and outdoor light fixtures, a bathroom fan, and a TV mount, and everything was done cleanly and up to code. He also diagnosed issues that older houses tend to hide. Highly recommend." },
+            { name: '', job: 'Ceiling fan install', stars: 5, date: 'December 2026', text: 'Answered phone right away so I didn\u2019t have to leave a message. Came to look at the job the next day and gave me a good quote for a ceiling fan installation at the same time. Very flexible. Was able to come on the weekend so I didn\u2019t have to miss work. Will definitely call again next time I need electrical work done' },
+            { name: '', job: 'Outdoor outlet', stars: 5, date: 'December 2026', text: 'We needed an outdoor outlet replaced. Kyle was able to give our quote and replace it in under an hour which was great since we could start plugging in our EV and getting our Christmas decorations up that same day.' },
+            { name: '', job: 'Smoke and CO detectors', stars: 5, date: 'December 2026', text: 'Highly recommend Kyle! He came in one day and changed and installed new carbon monoxide and smoke detectors. He\u2019s quick and efficient.' }
         ];
         // Add only real before and after photo pairs of the same spot from Kyle's own jobs.
         // Example: { title: 'Panel swap', before: 'images/ba-panel-before.jpg', after: 'images/ba-panel-after.jpg', alt: 'Old panel and new panel in a Walpole basement' }
