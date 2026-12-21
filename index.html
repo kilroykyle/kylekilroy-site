@@ -2428,6 +2428,9 @@
         .footer p.footer-extra { margin-top: 14px; font-size: 0.8125rem; }
         .footer-extra a { display: inline-block; padding: 6px 8px; color: rgba(255, 255, 255, 0.62); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.25); text-underline-offset: 3px; }
         .footer-extra a:hover, .footer-extra a:focus-visible { color: var(--orange); text-decoration-color: currentColor; }
+        .quote-book { margin-top: 6px; }
+        .quote-book a { color: #ffffff; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(241, 63, 34, 0.6); text-underline-offset: 3px; }
+        .quote-book a:hover, .quote-book a:focus-visible { color: var(--orange); text-decoration-color: currentColor; }
 
         /* Micro-interactions (Dec 21): arrow relay on CTA arrows, drawn underline on text links, card lift. Motion only for mouse users who allow it. */
         .arrow-relay { position: relative; display: inline-block; width: 1em; height: 1em; overflow: hidden; flex-shrink: 0; }
@@ -2644,7 +2647,7 @@
                     <span class="rv-score-num" id="reviewScore">5.0</span>
                     <span class="rv-score-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                 </div>
-                <p class="rv-score-text"><span id="reviewScoreText">5.0 out of 5</span> from <span id="reviewCount">5</span> Google reviews</p>
+                <p class="rv-score-text"><span id="reviewScoreText">5.0 out of 5</span> from <span id="reviewCount">6</span> Google reviews</p>
                 <div class="rv-actions">
                     <a class="btn-outline-dark" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Read them on Google<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                     <a class="rv-write" href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">Had work done? Leave one</a>
@@ -2780,15 +2783,14 @@
                                 <div class="contact-method-value"><a href="https://www.google.com/maps/place/Kilroy+Electrical+Contracting/data=!4m2!3m1!1s0x0:0x76318f083d4cb8c5" target="_blank" rel="noopener">View profile and reviews</a></div>
                             </div>
                         </div>
-                        <!-- Estimate booking slot: when the Google booking page is ready, uncomment this block and put the booking page address in href.
+                        <!-- Estimate booking: Kyle's Google Calendar booking page "Free estimate visit, Kilroy Electrical" (checked Dec 21, 2026). -->
                         <div class="contact-method">
                             <div class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg></div>
                             <div>
                                 <div class="contact-method-label">Estimate Visit</div>
-                                <div class="contact-method-value"><a href="" target="_blank" rel="noopener">Book a time</a></div>
+                                <div class="contact-method-value"><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ121CDWO0hNKN00gyfVzPJw3al5yqK0nQa2IbqGFruhgsjzQu9IdI37-O17SH5Pw8VjYDLpmMlO" target="_blank" rel="noopener">Book a Free Estimate Visit</a></div>
                             </div>
                         </div>
-                        -->
                         <div class="contact-method">
                             <div class="contact-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div>
                             <div>
@@ -2973,6 +2975,7 @@
                     </div>
                     <div class="quote-summary" id="quoteSummary">Your request will show here as you fill it out.</div>
                     <p class="quote-note">No instant price here. This sends me the details so I can price the actual job. If you would rather talk first, use the phone button at the top.</p>
+                    <p class="quote-note quote-book">Rather pick a time? <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ121CDWO0hNKN00gyfVzPJw3al5yqK0nQa2IbqGFruhgsjzQu9IdI37-O17SH5Pw8VjYDLpmMlO" target="_blank" rel="noopener">Book a free estimate visit.</a></p>
                     <button type="submit" class="form-submit">Send Quote Request</button>
                 </form>
             </div>
@@ -3718,7 +3721,7 @@
         // Real Google reviews, copied word for word from the Google Business Profile (Dec 20, 2026).
         // job: short label shown under each review. name: the reviewer's name as Google shows it,
         // used only when SHOW_REVIEW_NAMES is true.
-        const REVIEW_SUMMARY = { rating: 5.0, count: 5 };
+        const REVIEW_SUMMARY = { rating: 5.0, count: 6 }; // Google count checked Dec 21, 2026
         const SHOW_REVIEW_NAMES = false;
         const SITE_REVIEWS = [
             { name: 'Ryan Moore', job: 'Older home updates', stars: 5, date: 'December 2026', text: "Kyle did a range of electrical work on my older home and I couldn't be happier. He installed new outlets, switches, indoor and outdoor light fixtures, a bathroom fan, and a TV mount, and everything was done cleanly and up to code. He also diagnosed issues that older houses tend to hide. Highly recommend." },
