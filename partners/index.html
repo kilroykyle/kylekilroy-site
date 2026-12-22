@@ -167,6 +167,8 @@
             white-space: nowrap;
         }
         .partner-link:hover { background: var(--black); color: #fff; }
+        .partner-actions { grid-row: 1 / span 2; grid-column: 2; align-self: center; display: flex; flex-direction: column; gap: 8px; }
+        .partner-actions .partner-link { justify-content: center; align-self: stretch; }
         .partner.is-pending { border-left-color: var(--border); background: var(--mist); }
         .partner.is-pending h2 { color: #6b6b6b; }
 
@@ -199,6 +201,8 @@
             .partners { padding: 40px 16px 64px; gap: 16px; }
             .partner { grid-template-columns: 1fr; padding: 24px 22px; }
             .partner-link { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
+            .partner-actions { grid-row: auto; grid-column: 1; flex-direction: row; flex-wrap: wrap; margin-top: 6px; }
+            .partner-actions .partner-link { margin-top: 0; }
         }
         /* Micro-interactions (Dec 21): arrow relay, card lift, drawn underline. Mouse users only; off for reduced motion. */
         .partner-link { gap: 8px; transition: background 0.25s ease, color 0.25s ease; }
@@ -244,17 +248,31 @@
         </header>
 
         <section class="partners" aria-label="Trusted partners">
-            <!-- Details checked Dec 20, 2026 against public sources (company site, FMCSA record, MA mover tariff, Charles River Chamber listing). Owner OK'd the listing Dec 20, 2026 (per Kyle). Add new partners only with the owner's OK. -->
+            <!-- License checked Dec 21, 2026 on the state's DOL license lookup: Plumbing Journeyman 9629352-PL-J, current. No gas fitter license found there, so gas fitting is not listed. Added at Kyle's request Dec 21, 2026; Luke OK'd being listed (per Kyle). -->
             <article class="partner">
                 <div>
-                    <div class="partner-trade">Moving and Storage</div>
-                    <h2>Limitless Moving &amp; Storage</h2>
+                    <div class="partner-trade">Plumbing</div>
+                    <h2>Luke Williams</h2>
                 </div>
-                <a class="partner-link" href="https://limitlessmoving.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-                <p class="partner-desc">Local moves, packing and unpacking, furniture assembly, storage, junk removal and donation pickup, for homes and offices. Formerly Boston Small Moves.</p>
+                <a class="partner-link" href="tel:6174629166">Call 617-462-9166<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Licensed plumber with more than 10 years in the trade.</p>
                 <div class="partner-meta">
-                    <span><strong>Based in:</strong> Walpole, MA</span>
-                    <span><strong>Serves:</strong> Greater Boston</span>
+                    <span><strong>License:</strong> MA Journeyman Plumber 9629352-PL-J</span>
+                    <span><strong>Phone:</strong> 617-462-9166</span>
+                </div>
+            </article>
+
+            <!-- Added at Kyle's request Dec 21, 2026. Joey OK'd being listed and asked to mention "in business since 1985" (his text to Kyle). No website or Google page (per Kyle). State lookup Dec 21: two Maalouf construction supervisor records, neither clearly Joey, so no license is listed. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Carpentry and Remodeling</div>
+                    <h2>Joey Maalouf</h2>
+                </div>
+                <a class="partner-link" href="tel:6179220085">Call 617-922-0085<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Carpentry and home remodeling.</p>
+                <div class="partner-meta">
+                    <span><strong>In business since:</strong> 1985</span>
+                    <span><strong>Phone:</strong> 617-922-0085</span>
                 </div>
             </article>
 
@@ -272,6 +290,53 @@
                     <span><strong>Phone:</strong> 508-596-0483</span>
                 </div>
             </article>
+
+            <!-- Added at Kyle's request Dec 21, 2026. Mike Orsi OK'd being listed and sent this wording by text. Website checked Dec 21, 2026: same name, Sutton, MA and phone. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Property Services</div>
+                    <h2>Eagle Eye Contracting</h2>
+                </div>
+                <div class="partner-actions">
+                    <a class="partner-link" href="https://eagleeyetoday.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                    <a class="partner-link" href="tel:5082418580">Call 508-241-8580<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                </div>
+                <p class="partner-desc">Property management, dumpster rental and rental property turnovers.</p>
+                <div class="partner-meta">
+                    <span><strong>Contact:</strong> Mike Orsi</span>
+                    <span><strong>Based in:</strong> Sutton, MA</span>
+                    <span><strong>Serves:</strong> All of Massachusetts</span>
+                    <span><strong>Phone:</strong> 508-241-8580</span>
+                </div>
+            </article>
+
+            <!-- Details checked Dec 20, 2026 against public sources (company site, FMCSA record, MA mover tariff, Charles River Chamber listing). Owner OK'd the listing Dec 20, 2026 (per Kyle). Add new partners only with the owner's OK. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Moving and Storage</div>
+                    <h2>Limitless Moving &amp; Storage</h2>
+                </div>
+                <a class="partner-link" href="https://limitlessmoving.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Local moves, packing and unpacking, furniture assembly, storage, junk removal and donation pickup, for homes and offices. Formerly Boston Small Moves.</p>
+                <div class="partner-meta">
+                    <span><strong>Based in:</strong> Walpole, MA</span>
+                    <span><strong>Serves:</strong> Greater Boston</span>
+                </div>
+            </article>
+
+            <!-- Added at Kyle's request Dec 21, 2026, with the number Kyle gave. Fuller wording to come from Aiden. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Auto Repair</div>
+                    <h2>Aiden</h2>
+                </div>
+                <a class="partner-link" href="tel:6176975745">Call 617-697-5745<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Mechanic.</p>
+                <div class="partner-meta">
+                    <span><strong>Phone:</strong> 617-697-5745</span>
+                </div>
+            </article>
+
             <!-- Details from the company's own site, checked Dec 21, 2026. Added at Kyle's request Dec 21, 2026. Instagram only: Kyle says Jack uses Instagram exclusively. -->
             <article class="partner">
                 <div>
@@ -284,32 +349,6 @@
                     <span><strong>Photographer:</strong> Jack Robichaud</span>
                     <span><strong>Serves:</strong> New England</span>
                     <span><strong>Instagram:</strong> @ondisplaycollective</span>
-                </div>
-            </article>
-            <!-- License checked Dec 21, 2026 on the state's DOL license lookup: Plumbing Journeyman 9629352-PL-J, current. No gas fitter license found there, so gas fitting is not listed. Added at Kyle's request Dec 21, 2026; Luke OK'd being listed (per Kyle). -->
-            <article class="partner">
-                <div>
-                    <div class="partner-trade">Plumbing</div>
-                    <h2>Luke Williams</h2>
-                </div>
-                <a class="partner-link" href="tel:6174629166">Call 617-462-9166<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-                <p class="partner-desc">Licensed plumber with more than 10 years in the trade.</p>
-                <div class="partner-meta">
-                    <span><strong>License:</strong> MA Journeyman Plumber 9629352-PL-J</span>
-                    <span><strong>Phone:</strong> 617-462-9166</span>
-                </div>
-            </article>
-            <!-- Added at Kyle's request Dec 21, 2026. Joey OK'd being listed and asked to mention "in business since 1985" (his text to Kyle). No website or Google page (per Kyle). State lookup Dec 21: two Maalouf construction supervisor records, neither clearly Joey, so no license is listed. -->
-            <article class="partner">
-                <div>
-                    <div class="partner-trade">Carpentry and Remodeling</div>
-                    <h2>Joey Maalouf</h2>
-                </div>
-                <a class="partner-link" href="tel:6179220085">Call 617-922-0085<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-                <p class="partner-desc">Carpentry and home remodeling.</p>
-                <div class="partner-meta">
-                    <span><strong>In business since:</strong> 1985</span>
-                    <span><strong>Phone:</strong> 617-922-0085</span>
                 </div>
             </article>
         </section>
