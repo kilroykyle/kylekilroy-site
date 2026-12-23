@@ -139,7 +139,7 @@
             text-transform: uppercase;
             color: var(--orange-dark);
         }
-        .partner h2 {
+        .partner h3 {
             font-family: 'Anton', 'Inter', sans-serif;
             font-weight: 400;
             font-size: 1.75rem;
@@ -147,6 +147,17 @@
             letter-spacing: 0.01em;
             margin-top: 4px;
         }
+        .partner-group {
+            margin: 28px 0 -4px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--black);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .partner-group:first-child { margin-top: 0; }
         .partner-desc { grid-column: 1 / -1; color: var(--text-secondary); font-size: 1rem; max-width: 720px; }
         .partner-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 0.9375rem; color: #333; }
         .partner-meta strong { font-weight: 600; color: var(--black); }
@@ -170,7 +181,7 @@
         .partner-actions { grid-row: 1 / span 2; grid-column: 2; align-self: center; display: flex; flex-direction: column; gap: 8px; }
         .partner-actions .partner-link { justify-content: center; align-self: stretch; }
         .partner.is-pending { border-left-color: var(--border); background: var(--mist); }
-        .partner.is-pending h2 { color: #6b6b6b; }
+        .partner.is-pending h3 { color: #6b6b6b; }
 
         .note {
             max-width: 1000px;
@@ -248,11 +259,11 @@
         </header>
 
         <section class="partners" aria-label="Trusted partners">
-            <!-- License checked Dec 21, 2026 on the state's DOL license lookup: Plumbing Journeyman 9629352-PL-J, current. No gas fitter license found there, so gas fitting is not listed. Added at Kyle's request Dec 21, 2026; Luke OK'd being listed (per Kyle). -->
+            <h2 class="partner-group">Home repair and remodeling</h2>
             <article class="partner">
                 <div>
                     <div class="partner-trade">Plumbing</div>
-                    <h2>Luke Williams</h2>
+                    <h3>Luke Williams</h3>
                 </div>
                 <a class="partner-link" href="tel:6174629166">Call 617-462-9166<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Licensed plumber with more than 10 years in the trade.</p>
@@ -262,11 +273,24 @@
                 </div>
             </article>
 
-            <!-- Added at Kyle's request Dec 21, 2026. Joey OK'd being listed and asked to mention "in business since 1985" (his text to Kyle). No website or Google page (per Kyle). State lookup Dec 21: two Maalouf construction supervisor records, neither clearly Joey, so no license is listed. -->
+            <article class="partner">
+                <div>
+                    <div class="partner-trade">Flooring</div>
+                    <h3>Martin's Floor Specialist</h3>
+                </div>
+                <a class="partner-link" href="tel:8577192878">Call 857-719-2878<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+                <p class="partner-desc">Hardwood and vinyl flooring, floor refinishing and staircase installation. Veteran owned and operated.</p>
+                <div class="partner-meta">
+                    <span><strong>Contact:</strong> Marty Farrell</span>
+                    <span><strong>Based in:</strong> Boston, MA</span>
+                    <span><strong>Phone:</strong> 857-719-2878</span>
+                </div>
+            </article>
+
             <article class="partner">
                 <div>
                     <div class="partner-trade">Carpentry and Remodeling</div>
-                    <h2>Joey Maalouf</h2>
+                    <h3>Joey Maalouf</h3>
                 </div>
                 <a class="partner-link" href="tel:6179220085">Call 617-922-0085<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Carpentry and home remodeling.</p>
@@ -276,11 +300,10 @@
                 </div>
             </article>
 
-            <!-- Details checked Dec 20, 2026 against public sources (BBB profile, state corporate filings, building permit records). Owner OK'd the listing Dec 20, 2026 (per Kyle). No website found, so no link. Phone number from Kyle, Dec 21, 2026 (Mark Helm). -->
             <article class="partner">
                 <div>
                     <div class="partner-trade">Remodeling</div>
-                    <h2>Helm Home Improvement</h2>
+                    <h3>Helm Home Improvement</h3>
                 </div>
                 <a class="partner-link" href="tel:5085960483">Call 508-596-0483<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Kitchen and bathroom remodels, additions, replacement windows and doors, siding and flooring.</p>
@@ -291,11 +314,11 @@
                 </div>
             </article>
 
-            <!-- Added at Kyle's request Dec 21, 2026. Mike Orsi OK'd being listed and sent this wording by text. Website checked Dec 21, 2026: same name, Sutton, MA and phone. -->
+            <h2 class="partner-group">Property and moving</h2>
             <article class="partner">
                 <div>
                     <div class="partner-trade">Property Services</div>
-                    <h2>Eagle Eye Contracting</h2>
+                    <h3>Eagle Eye Contracting</h3>
                 </div>
                 <div class="partner-actions">
                     <a class="partner-link" href="https://eagleeyetoday.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -310,11 +333,10 @@
                 </div>
             </article>
 
-            <!-- Details checked Dec 20, 2026 against public sources (company site, FMCSA record, MA mover tariff, Charles River Chamber listing). Owner OK'd the listing Dec 20, 2026 (per Kyle). Add new partners only with the owner's OK. -->
             <article class="partner">
                 <div>
                     <div class="partner-trade">Moving and Storage</div>
-                    <h2>Limitless Moving &amp; Storage</h2>
+                    <h3>Limitless Moving &amp; Storage</h3>
                 </div>
                 <a class="partner-link" href="https://limitlessmoving.com/" target="_blank" rel="noopener">Visit website<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Local moves, packing and unpacking, furniture assembly, storage, junk removal and donation pickup, for homes and offices. Formerly Boston Small Moves.</p>
@@ -324,11 +346,11 @@
                 </div>
             </article>
 
-            <!-- Added at Kyle's request Dec 21, 2026. Wording, names and both numbers from Aidyn by text (Dec 21). Shop name A&A Auto Repair, Norwood, confirmed by Aidyn (Dec 21). No website link until Aidyn updates it. -->
+            <h2 class="partner-group">Cars</h2>
             <article class="partner">
                 <div>
                     <div class="partner-trade">Auto Repair</div>
-                    <h2>Aidyn Khanaizir-Gill and John Khanaizir</h2>
+                    <h3>Aidyn Khanaizir-Gill and John Khanaizir</h3>
                 </div>
                 <div class="partner-actions">
                     <a class="partner-link" href="tel:6176975745">Call Aidyn<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -342,11 +364,10 @@
                 </div>
             </article>
 
-            <!-- Details from the company's own site, checked Dec 21, 2026. Added at Kyle's request Dec 21, 2026. Instagram only: Kyle says Jack uses Instagram exclusively. -->
             <article class="partner">
                 <div>
                     <div class="partner-trade">Photography</div>
-                    <h2>On Display Collective</h2>
+                    <h3>On Display Collective</h3>
                 </div>
                 <a class="partner-link" href="https://www.instagram.com/ondisplaycollective/" target="_blank" rel="noopener">View Instagram<span class="arrow-relay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
                 <p class="partner-desc">Car photography and reels for owners, shops and meets: car shoots, rolling shots, meet and event coverage, and shop or sale sets.</p>
